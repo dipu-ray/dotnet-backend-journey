@@ -182,6 +182,7 @@ dotnet-backend-journey/
 | 44  | SaaS Product Issue Fixing and C# Dictionary	 | [Day-44](week-07/day-44) |
 | 45  | C# Collections: HashSet & Animal Fair Visit	 | [Day-45](week-07/day-45) |
 | 46  | C# Generics: Generic Methods				 | [Day-46](week-07/day-46) |
+| 47  | C# OOP Recap and Education ERP (SaaS)		 | [Day-47](week-07/day-47) |
 
 </details>
 
