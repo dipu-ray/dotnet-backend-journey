@@ -7,8 +7,6 @@ Today's work:
 1. **Short recap of C# OOP:** class, method, fields, properties, and constructor
 2. **Education ERP and SaaS platform:** testing and understanding how it works, from signup to the student result
 
-> **Note:** I do not have the name of the platform or the exact screens, so Part 2 explains how an education ERP is organized, and has **fill-in spaces** (`[ ... ]`) for what you saw and entered. The table names in the SQL example are **assumptions**.
-
 ## Table of Contents
 - [Part 1: C# OOP Recap in Short](#part-1-c-oop-recap-in-short)
 - [Part 2: Education ERP and SaaS Platform](#part-2-education-erp-and-saas-platform)
@@ -139,15 +137,6 @@ Rahim: 85 (A+)
 Rahim: 72 (A)
 Karim: 35 (Fail)
 ```
-
-| Concept | Where |
-|---------|-------|
-| **Class** | `class Student` |
-| **Fields** | `private string name;` and `private decimal marks;` |
-| **Properties** | `Name` and `Marks`, with validation in `set` (marks outside 0 to 100 are rejected) |
-| **Constructor** | `Student(string name, decimal marks)`, which runs at `new` and uses the properties |
-| **Methods** | `GetGrade()` and `Display()` |
-| **Objects** | `s1` and `s2`, each with its own data |
 
 ---
 
