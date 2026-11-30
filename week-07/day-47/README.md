@@ -162,7 +162,7 @@ Karim: 35 (Fail)
 | 6 | **Add section** | [Done] | [ ] |
 | 7 | **Create curriculum** | [Done] | [ ] |
 | 8 | **Add student** | [Done] | [ ] |
-| 9 | **Find marksheet or student result** | [Done] | [ ] |
+| 9 | **Find marksheet or student result** | [Pending] | [ ] |
 
 ---
 
