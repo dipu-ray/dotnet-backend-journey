@@ -184,6 +184,7 @@ dotnet-backend-journey/
 | 46  | C# Generics: Generic Methods				 | [Day-46](week-07/day-46) |
 | 47  | C# OOP Recap and Education ERP (SaaS)		 | [Day-47](week-07/day-47) |
 | 48  | Education ERP (SaaS): Role-Based Testing	 | [Day-48](week-07/day-48) |
+| 49  | Education ERP (SaaS): Testing and Issue	     | [Day-48](week-07/day-48) |
 
 </details>
 
