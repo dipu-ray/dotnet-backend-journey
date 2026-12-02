@@ -188,6 +188,17 @@ dotnet-backend-journey/
 
 </details>
 
+<details>
+<summary><b>Week 08</b> — Education ERP, C# OOP</summary>
+
+<br>
+
+| Day | Topic                                        | Notes                    |
+| :-- | :------------------------------------------- | :----------------------- |
+| 50  | Education ERP (SaaS) & C# OOP Recap			 | [Day-50](week-08/day-50) |
+
+</details>
+
 ---
 
 ## 🧪 Projects
