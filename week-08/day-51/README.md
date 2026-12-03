@@ -6,21 +6,17 @@
 **Testing type:** Functional testing and end-to-end workflow testing
 
 ## Table of Contents
-- [2. Test Summary](#2-test-summary)
-- [3. Module Test Results](#3-module-test-results)
-- [4. User and Role Setup](#4-user-and-role-setup)
-- [5. End-to-End Workflow: Result and Marksheet](#5-end-to-end-workflow-result-and-marksheet)
-- [6. Issues Found](#6-issues-found)
+- [1. Test Summary](#1-test-summary)
+- [2. Module Test Results](#2-module-test-results)
+- [3. User and Role Setup](#3-user-and-role-setup)
+- [4. End-to-End Workflow: Result and Marksheet](#4-end-to-end-workflow-result-and-marksheet)
+- [5. Issues Found](#5-issues-found)
   - [Bug 1: Ledger or Account Cannot Be Saved (400 Bad Request)](#bug-1-ledger-or-account-cannot-be-saved-400-bad-request)
   - [Bug 2: Student Profile Not Linked, Student Dropdown Stuck on "Loading linked students..."](#bug-2-student-profile-not-linked-student-dropdown-stuck-on-loading-linked-students)
-- [7. Observations](#7-observations)
-- [8. Recommendations and Next Steps](#8-recommendations-and-next-steps)
-- [9. Retest Checklist](#9-retest-checklist)
-- [10. Conclusion](#10-conclusion)
 
 ---
 
-## 2. Test Summary
+## 1. Test Summary
 
 | Result | Count |
 |--------|-------|
@@ -36,7 +32,7 @@
 
 ---
 
-## 3. Module Test Results
+## 2. Module Test Results
 
 | # | Module | What was tested | Result |
 |---|--------|-----------------|--------|
@@ -51,7 +47,7 @@
 
 ---
 
-## 4. User and Role Setup
+## 3. User and Role Setup
 
 ### What was done
 
@@ -73,7 +69,7 @@
 
 ---
 
-## 5. End-to-End Workflow: Result and Marksheet
+## 4. End-to-End Workflow: Result and Marksheet
 
 ### Step-by-step
 
@@ -101,7 +97,7 @@
 
 ---
 
-## 6. Issues Found
+## 5. Issues Found
 
 ### Bug 1: Ledger or Account Cannot Be Saved (400 Bad Request)
 
