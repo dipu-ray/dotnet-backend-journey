@@ -196,6 +196,7 @@ dotnet-backend-journey/
 | Day | Topic                                        | Notes                    |
 | :-- | :------------------------------------------- | :----------------------- |
 | 50  | Education ERP (SaaS) & C# OOP Recap			 | [Day-50](week-08/day-50) |
+| 51  | Education ERP (SaaS): Workflow Test Report	 | [Day-51](week-08/day-51) |
 
 </details>
 
