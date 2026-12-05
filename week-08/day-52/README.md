@@ -104,7 +104,7 @@
 The teacher sees the **own employee profile**, **attendance**, **leave balances**, and **requests**.
 
 **Actual result**
-The teacher panel shows the error **"Active employee profile not found."** The backend **EmployeePortal** endpoints (**profile, attendance, balances, requests**) return **404 Not Found**, because they **cannot find an employee record for the current user**.
+The teacher panel shows the error **"Active employee profile not found."** The backend **EmployeePortal** endpoints (**profile, attendance, balances, requests**) return **404 Not Found**, because they **cannot find an employee record for the current users**.
 
 ---
 
