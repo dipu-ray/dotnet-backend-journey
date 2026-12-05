@@ -49,7 +49,7 @@
 | **Framework** | .NET, ASP.NET Core Web API        |
 | **Data**      | Entity Framework Core, SQL Server |
 | **DevOps**    | Git, GitHub		                |
-| **Tools**     | Visual Studio, Postman, Swagger   |
+| **Tools**     | Visual Studio, Postman		    |
 | **Cloud**     | Azure, AWS                        |
 
 ---
