@@ -48,7 +48,7 @@
 | **Language**  | C#                                |
 | **Framework** | .NET, ASP.NET Core Web API        |
 | **Data**      | Entity Framework Core, SQL Server |
-| **DevOps**    | Git, GitHub, Docker               |
+| **DevOps**    | Git, GitHub		                |
 | **Tools**     | Visual Studio, Postman, Swagger   |
 | **Cloud**     | Azure, AWS                        |
 
