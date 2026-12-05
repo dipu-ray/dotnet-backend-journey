@@ -4,14 +4,11 @@
 
 ## Table of Contents
 - [1. Test Summary](#1-test-summary)
-- [3. Test Results](#3-test-results)
-- [4. Issues Found](#4-issues-found)
+- [2. Test Results](#2-test-results)
+- [3. Issues Found](#3-issues-found)
   - [Bug 1: "Active employee profile not found." in the Teacher Panel](#bug-1-active-employee-profile-not-found-in-the-teacher-panel)
   - [Bug 2: Remaining Balance Cannot Be Collected After a Partial Payment](#bug-2-remaining-balance-cannot-be-collected-after-a-partial-payment)
-- [5. Observations](#5-observations)
-- [6. Recommendations and Next Steps](#6-recommendations-and-next-steps)
-- [7. Retest Checklist](#7-retest-checklist)
-- [8. Conclusion](#8-conclusion)
+- [4. Conclusion](#4-conclusion)
 
 ---
 
@@ -27,11 +24,9 @@
 | **Bug 1** | The teacher panel shows **"Active employee profile not found."** even though the employee profile is linked, the campus is assigned, and the leave entitlements are set. The **EmployeePortal** endpoints return **404 Not Found** | Employee Portal (teacher panel) | **High** |
 | **Bug 2** | After a **partial payment**, the **remaining balance cannot be collected**. The **"Collect cash"** button is active, but submitting shows **"A paid student invoice is immutable"** | Fees & Accounts, Student Ledger & Cash Collection | **High** |
 
-**Severity guide:** **High** = blocks an important task. **Medium** = the feature works but usability is affected. **Low** = a minor cosmetic problem.
-
 ---
 
-## 3. Test Results
+## 2. Test Results
 
 | # | Area | What was verified | Result |
 |---|------|-------------------|--------|
@@ -41,7 +36,7 @@
 | 4 | **Teacher Attendance** | Taking daily attendance as a teacher | **Pass** |
 | 5 | **Fee Collection** | Generating monthly invoices and receiving payment | **Pass** |
 
-### 3.1 Certificates and Transcripts
+### 2.1 Certificates and Transcripts
 
 | Item | Details |
 |------|---------|
@@ -49,7 +44,7 @@
 | Tested | Generating **certificates** and **transcripts** for **passed students** |
 | Result | **Pass.** Both are generated correctly, and the feature works as expected |
 
-### 3.2 Promotion from Class 2 to Class 3
+### 2.2 Promotion from Class 2 to Class 3
 
 | Item | Details |
 |------|---------|
@@ -57,7 +52,7 @@
 | Result | **Pass.** The promotion was completed successfully |
 | Note | When the **session ends**, the option to **update the Subject Completion Register** becomes available |
 
-### 3.3 Retake & Improvement
+### 2.3 Retake & Improvement
 
 | Item | Details |
 |------|---------|
@@ -65,7 +60,7 @@
 | Verified | It correctly **loads the retake assessment**, and it **checks each student's eligibility** using the **previous credit-based result** and the **rules** |
 | Result | **Pass** |
 
-### 3.4 Teacher Attendance
+### 2.4 Teacher Attendance
 
 | Item | Details |
 |------|---------|
@@ -74,7 +69,7 @@
 | Tested | Taking the students' **daily attendance** (**Present / Absent**) |
 | Result | **Pass.** It works correctly |
 
-### 3.5 Fee Collection
+### 2.5 Fee Collection
 
 | Item | Details |
 |------|---------|
@@ -85,7 +80,7 @@
 
 ---
 
-## 4. Issues Found
+## 3. Issues Found
 
 ### Bug 1: "Active employee profile not found." in the Teacher Panel
 
@@ -138,51 +133,7 @@ The **"Collect cash"** button is **active**, but when the payment is submitted t
 
 ---
 
-## 5. Observations
-
-| # | Observation | Comment |
-|---|-------------|---------|
-| 1 | The **Subject Completion Register** update becomes available **when the session ends** | Confirm the exact **session end** step, and test the register update after it |
-| 2 | **Retake & Improvement** checks eligibility from **previous credit-based results and rules** | The rules should be **documented** for the institutes |
-| 3 | The **teacher account** works for **Attendance Register**, but the **Employee Portal** fails (Bug 1) | The problem is limited to the **HR self-service** part |
-| 4 | Both bugs involve a **state or link that the UI shows as correct, while the backend disagrees** | Bug 1: the account shows **Linked**, but the portal cannot find the profile. Bug 2: the button shows **active**, but the backend rejects the payment |
-| 5 | Error messages **"Active employee profile not found."** and **"A paid student invoice is immutable"** are **technical** | Clearer messages that **explain what to do** would help users |
-
----
-
-## 6. Recommendations and Next Steps
-
-| # | Action | Related | Priority |
-|---|--------|---------|----------|
-| 1 | **Report Bug 1** with the Network tab details and the user and employee link data | Bug 1 | High |
-| 2 | **Report Bug 2** with the invoice status, the payment request, and the response | Bug 2 | High |
-| 3 | Ask the backend team to **review the invoice status flow** (**Unpaid, Partially Paid, Paid**) and the immutability rule | Bug 2 | High |
-| 4 | Ask the backend team to **review the Employee Portal lookup** (key, active rule, tenant, and campus) | Bug 1 | High |
-| 5 | After the fixes, **retest** both bugs | Bugs 1 and 2 | High |
-| 6 | **Test the end of the session**: the **Subject Completion Register** update, and the next academic cycle | Observation 1 | Medium |
-| 7 | Test the **Student and Guardian portals** and the **Accountant** role | Remaining roles | Normal |
-| 8 | Test **full payment, multiple partial payments, and overpayment** after the fix | Bug 2 | Medium |
-
----
-
-## 7. Retest Checklist
-
-| Check | Result |
-|-------|--------|
-| **Bug 1:** the teacher panel loads the **profile** without the "Active employee profile not found." error | [ ] |
-| **Bug 1:** **attendance, balances, and requests** open in the Employee Portal | [ ] |
-| **Bug 1:** the endpoints no longer return **404** for a linked and active employee | [ ] |
-| **Bug 1:** a teacher **without** a profile gets a **clear message** | [ ] |
-| **Bug 2:** after a **partial payment**, the invoice status is **Partially Paid** | [ ] |
-| **Bug 2:** the **remaining balance** can be collected | [ ] |
-| **Bug 2:** the outstanding balance **decreases correctly** | [ ] |
-| **Bug 2:** the invoice becomes **Paid** at zero balance, and further payment is **blocked** with a clear message | [ ] |
-| **Bug 2:** the **Student Ledger** shows every payment | [ ] |
-| The five tested areas **still work** (regression) | [ ] |
-
----
-
-## 8. Conclusion
+## 4. Conclusion
 
 - **Five areas passed**: **certificates and transcripts** for passed students, **promotion** from Class 2 to Class 3 (and the **Subject Completion Register** update at the end of the session), **Retake & Improvement** for failed students, the teacher's **daily attendance**, and **monthly invoices with payment collection**.
 - **Two bugs** were found:
