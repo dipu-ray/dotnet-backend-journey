@@ -1,13 +1,9 @@
 # Education ERP (SaaS): Certificates, Promotion, Retake, Attendance, and Fee Collection Test Report
 
 **Date:** 5 December 2026
-**Prepared by:** [Tester name]
-**Platform:** Education ERP (SaaS)
-**Testing type:** Functional and end-to-end workflow testing
 
 ## Table of Contents
-- [1. Overview](#1-overview)
-- [2. Test Summary](#2-test-summary)
+- [1. Test Summary](#1-test-summary)
 - [3. Test Results](#3-test-results)
 - [4. Issues Found](#4-issues-found)
   - [Bug 1: "Active employee profile not found." in the Teacher Panel](#bug-1-active-employee-profile-not-found-in-the-teacher-panel)
@@ -19,27 +15,7 @@
 
 ---
 
-## 1. Overview
-
-Testing of the **Education ERP** platform continued today. The work covered the **end of the academic cycle** (certificates, transcripts, promotion, and retakes), the **teacher's daily attendance**, and the **fee collection** process.
-
-| Item | Details |
-|------|---------|
-| Platform | [Platform name and version] |
-| Environment | [Test / Staging] |
-| Roles used | Admin panel, Teacher account |
-| Browser and version | [ ] |
-
-**Objectives**
-1. Verify **certificates and transcripts** for passed students.
-2. Verify **promotion** to the next class, and the **retake and improvement** process for failed students.
-3. Verify the **teacher's daily attendance**.
-4. Verify **monthly invoice generation** and **payment collection**.
-5. Record the **problems** found.
-
----
-
-## 2. Test Summary
+## 1. Test Summary
 
 | Result | Count |
 |--------|-------|
@@ -107,19 +83,6 @@ Testing of the **Education ERP** platform continued today. The work covered the 
 | Result | **Pass.** Both work correctly |
 | Related issue | Collecting the **remaining balance after a partial payment** fails (see [Bug 2](#bug-2-remaining-balance-cannot-be-collected-after-a-partial-payment)) |
 
-### The flow tested
-
-```
-Result published
-   ├── Passed  ->  Certificate and Transcript  ->  Promotion (Class 2 -> Class 3)
-   │                                                 └── Session end: update Subject Completion Register
-   └── Failed  ->  Retake & Improvement (retake assessment, eligibility check)
-
-Daily:  Teacher  ->  Attendance Register (Present / Absent)
-
-Fees:   Generate Monthly Invoices  ->  Student Ledger & Cash Collection (receive payment)
-```
-
 ---
 
 ## 4. Issues Found
@@ -148,49 +111,6 @@ The teacher sees the **own employee profile**, **attendance**, **leave balances*
 **Actual result**
 The teacher panel shows the error **"Active employee profile not found."** The backend **EmployeePortal** endpoints (**profile, attendance, balances, requests**) return **404 Not Found**, because they **cannot find an employee record for the current user**.
 
-**Impact**
-- The teacher **cannot see the own profile, attendance, leave balances, or requests**, and cannot submit requests.
-- The HR self-service part of the teacher panel is **unusable**.
-
-**Possible causes (to be confirmed)**
-
-| # | Possible cause | How to check |
-|---|----------------|--------------|
-| 1 | The portal looks up the employee by a **different key** than the one used when the link was saved (for example the **user ID**, **email**, or **employee ID**) | Compare the lookup in the code with the link saved in the database |
-| 2 | The employee record is **not "active"** according to the portal's rule (for example the **status**, a **joining or effective date**, or an **active flag**) | Check the employee's status and dates |
-| 3 | The **tenant or campus** of the employee record does not match the **tenant or campus of the logged-in user** | Compare `TenantId` and the campus of the user and the employee |
-| 4 | The employee record is **marked deleted** (soft delete) or belongs to an **old user** (the previous teacher was set to **Left** and a **new user was invited**) | Check the delete flag and the `UserId` stored on the employee |
-| 5 | The link is saved in **one place** (for example the admin screen), while the portal reads **another** | Check which table or column each side uses |
-
-**Investigation checklist**
-- In the **Network tab**, open the failing **EmployeePortal** request and copy the **URL, token details, status, and response body**.
-- Check the database for the **link between the user and the employee** (illustrative query, adjust the names):
-
-```sql
-SELECT
-    u.Id            AS UserId,
-    u.Email,
-    u.TenantId      AS UserTenant,
-    e.Id            AS EmployeeId,
-    e.UserId        AS EmployeeUserId,
-    e.TenantId      AS EmployeeTenant,
-    e.Status,
-    e.IsDelete
-FROM Users u
-LEFT JOIN Employees e ON e.UserId = u.Id
-WHERE u.Email = 'teacher@example.com';
-```
-
-If `EmployeeId` is `NULL`, the link was not saved. If it exists, compare the **status, tenant, and delete flag** with the portal's rule.
-
-**Suggested fix**
-- Make the **portal lookup use the same key and the same "active" rule** as the admin link.
-- Return a **clear, helpful message** and an appropriate response when no profile exists, and explain what to do (for example "Contact HR to link your profile").
-
-**Note:** the same teacher account can take attendance in **Attendance & Classes** (test 4). The failure is in the **Employee Portal** (HR self-service) endpoints. It continues the pattern of **user account and profile linking** problems seen earlier.
-
-**Evidence:** [Screenshot of the error, and the Network tab request and response]
-
 ---
 
 ### Bug 2: Remaining Balance Cannot Be Collected After a Partial Payment
@@ -215,57 +135,6 @@ The remaining payment is **accepted**, the **outstanding balance decreases**, an
 
 **Actual result**
 The **"Collect cash"** button is **active**, but when the payment is submitted the system shows **"A paid student invoice is immutable"** and **blocks the payment**. The outstanding balance **cannot be collected**.
-
-**Impact**
-- A student who paid **part** of an invoice **cannot pay the rest**, so the invoice **stays outstanding**.
-- **Fee collection and the student ledger** are blocked for partial payments, which affects the **accounts and income reports**.
-
-**Possible causes (to be confirmed)**
-
-| # | Possible cause | Explanation |
-|---|----------------|-------------|
-| 1 | The invoice is marked **"Paid"** (or locked) **after the first payment**, even though only **part** was paid | The "paid invoice is immutable" rule then blocks every later payment |
-| 2 | The **immutability rule** checks whether **any payment exists**, instead of checking whether the invoice is **fully paid** | A partial payment triggers the lock |
-| 3 | **Front end and backend disagree**: the button is enabled because **Outstanding > 0**, while the backend checks the **status** | The user sees an active button, but the backend rejects the request |
-
-**Intended status flow of an invoice**
-
-```
-Unpaid  ->  Partially Paid  ->  Paid (immutable)
-              ^
-              |  more payments are allowed here, until the balance is zero
-```
-
-| Status | Payments allowed? | Invoice editable? |
-|--------|-------------------|-------------------|
-| **Unpaid** | Yes | Yes (per the rules) |
-| **Partially Paid** | **Yes** | Locked (the amount) |
-| **Paid** | **No** (nothing is left to pay) | **No** (immutable) |
-
-**Investigation checklist**
-- Check the invoice's **status**, **paid amount**, and **outstanding amount** after the partial payment (illustrative query, adjust the names):
-
-```sql
-SELECT
-    Id,
-    InvoiceNo,
-    TotalAmount,
-    PaidAmount,
-    TotalAmount - PaidAmount AS Outstanding,
-    Status
-FROM StudentInvoices
-WHERE Id = 0;        -- the invoice id
-```
-
-- In the **Network tab**, copy the **failing payment request** and the **response** (status code and message).
-- Find the code that throws **"A paid student invoice is immutable"** and check the **condition** it uses.
-
-**Suggested fix**
-- Set the status to **Partially Paid** after a partial payment, and to **Paid** only when the **outstanding amount is zero**.
-- Apply the **immutability rule only to fully paid invoices** (and keep the **amount fields** locked for partially paid ones), while still **allowing new payments**.
-- Keep the **button state and the backend rule consistent**: the button should be enabled only when the backend would accept the payment.
-
-**Evidence:** [Screenshot of the active button and the error, the invoice details, and the Network tab request and response]
 
 ---
 
