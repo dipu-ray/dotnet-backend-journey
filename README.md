@@ -1,13 +1,13 @@
-# 🚀 .NET Backend Engineering Journey
+# 🚀 .NET Backend Journey
 
 ### Software Engineering Internship Log & Knowledge Base
 
 <p align="left">
   <a href="https://dotnet.microsoft.com"><img src="https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET 8"></a>
   <a href="https://learn.microsoft.com/dotnet/csharp"><img src="https://img.shields.io/badge/C%23-12-239120?style=flat-square&logo=csharp&logoColor=white" alt="C#"></a>
-  <img src="https://img.shields.io/badge/Role-Software%20Engineering%20Intern-blue?style=flat-square" alt="Role">
+  <img src="https://img.shields.io/badge/Role-Software%20Engineer%20Intern-blue?style=flat-square" alt="Role">
   <img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" alt="Status">
-  <img src="https://img.shields.io/github/license/YOUR_USERNAME/dotnet-backend-journey?style=flat-square" alt="License">
+  <img src="https://img.shields.io/github/license/dipu-ray/dotnet-backend-journey?style=flat-square" alt="License">
 </p>
 
 > **"Striving for clean code, solid design principles, and scalable system architectures."**
@@ -36,7 +36,6 @@
 - Authentication & Authorization (JWT)
 - Clean Architecture & Design Patterns
 - Logging, Error Handling & Middleware
-- Unit & Integration Testing (xUnit)
 - System Design fundamentals
 
 ---
@@ -50,7 +49,6 @@
 | **Data**      | Entity Framework Core, SQL Server |
 | **DevOps**    | Git, GitHub		                |
 | **Tools**     | Visual Studio, Postman		    |
-| **Cloud**     | Azure, AWS                        |
 
 ---
 
