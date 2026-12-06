@@ -1,9 +1,6 @@
 # Education ERP (SaaS): Tenant Isolation, Access Control, Validation, and Campus Operations Test Report
 
 **Date:** 6 December 2026
-**Prepared by:** [Tester name]
-**Platform:** Education ERP (SaaS)
-**Testing type:** Security, validation, and functional testing
 
 ## Table of Contents
 - [1. Overview](#1-overview)
