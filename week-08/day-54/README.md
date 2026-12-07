@@ -1,4 +1,6 @@
-# Sales Management Software – Learning Documentation
+# Sales Management Software – Upskilling
+
+**Date:** 7 December 2026
 
 ## 1. Learning Objective
 
@@ -34,8 +36,6 @@ Each module mainly has three important parts:
 
 # 3. Product Management Module
 
-The job of the Product Management Module is to create, update, and manage products in the software.
-
 ### Product Model
 
 ```csharp
@@ -51,27 +51,6 @@ public class Product
     public bool IsActive { get; set; }
 }
 ```
-
-### Product Variant
-
-A product can have multiple colors and sizes.
-
-Example:
-
-Product: T-Shirt
-
-| Variant | Color | Size |
-|---|---|---|
-| 1 | Red | M |
-| 2 | Red | L |
-| 3 | Blue | M |
-| 4 | Blue | L |
-
-For this reason, Product and ProductVariant can be separate models.
-
-**Relationship:** One Product → Many ProductVariants
-
-Each variant can have its own stock.
 
 ### Product Form
 
@@ -96,8 +75,6 @@ Each variant can have its own stock.
 
 # 4. Category Management Module
 
-Categories are used to place products into separate groups.
-
 ### Category Model
 
 ```csharp
@@ -120,13 +97,9 @@ public class Category
 - A duplicate Category cannot be created.
 - A Category can have multiple Products.
 
-**Relationship:** One Category → Many Products
-
 ---
 
 # 5. Customer Management Module
-
-Customer Management is used to store the customers' information.
 
 ### Customer Model
 
@@ -153,13 +126,9 @@ public class Customer
 - Viewing the customer's Previous Due
 - Viewing the customer's Sales History
 
-**Relationship:** One Customer → Many Sales
-
 ---
 
 # 6. Supplier Management Module
-
-A supplier is the party from whom the business purchases products.
 
 ### Supplier Model
 
@@ -190,10 +159,6 @@ public class Supplier
 ---
 
 # 7. Purchase Management Module
-
-The job of the Purchase Module is to purchase products from suppliers.
-
-A purchase can contain multiple products. So Purchase and PurchaseDetail will be separate models.
 
 ### Purchase Model
 
@@ -247,20 +212,6 @@ Example:
 If the Paid Amount is 4000:
 
 Due Amount = 6000 - 4000 = 2000
-
-### Stock Receiving Logic
-
-Stock does not increase just because a purchase order is created. Stock increases when the products are actually received.
-
-Example:
-
-- Ordered Quantity = 20
-- Received Quantity = 15
-- Stock Increase = 15
-- Remaining Quantity = 5
-- Status = Partially Received
-
-When the remaining 5 are received, the status will be Completed.
 
 ---
 
