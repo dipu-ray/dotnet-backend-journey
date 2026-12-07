@@ -2,6 +2,24 @@
 
 **Date:** 7 December 2026
 
+## Table of Contents
+- [1. Learning Objective](#1-learning-objective)
+- [2. Sales Management Software – Basic Overview](#2-sales-management-software--basic-overview)
+- [3. Product Management Module](#3-product-management-module)
+- [4. Category Management Module](#4-category-management-module)
+- [5. Customer Management Module](#5-customer-management-module)
+- [6. Supplier Management Module](#6-supplier-management-module)
+- [7. Purchase Management Module](#7-purchase-management-module)
+- [8. Sales Management Module](#8-sales-management-module)
+- [9. Payment Management Module](#9-payment-management-module)
+- [10. Sales Return Module](#10-sales-return-module)
+- [11. Product Booking Module](#11-product-booking-module)
+- [12. Stock Management Module](#12-stock-management-module)
+- [13. Reports Module](#13-reports-module)
+- [14. Important Relationships](#14-important-relationships)
+- [15. Important Business Logic Formulas](#15-important-business-logic-formulas)
+- [16. What I Have Learned So Far](#16-what-i-have-learned-so-far)
+
 ## 1. Learning Objective
 
 My goal is to understand how a complete Sales Management Software works, and to learn, as a Backend Developer, to build its Models, Forms, Business Logic, Database Relationships, and APIs by myself.
@@ -217,8 +235,6 @@ Due Amount = 6000 - 4000 = 2000
 
 # 8. Sales Management Module
 
-The Sales Module is used to sell products to customers.
-
 ### Sale Model
 
 ```csharp
@@ -271,37 +287,9 @@ Discount = 100
 
 Final Amount = 1000 - 100 = 900
 
-### Stock Validation
-
-Before making a sale, check whether the available stock is sufficient.
-
-```csharp
-if (availableStock < requestedQuantity)
-{
-    throw new Exception("Insufficient Stock");
-}
-```
-
-If the stock is sufficient, the sale is processed and the stock decreases.
-
-The sale and the stock update must be done within the same database transaction.
-
-### Historical Sale Price
-
-The price at the time of the sale must be stored in the UnitPrice of SaleDetail.
-
-Example:
-
-- Current Product Price = 600
-- Previous Sale Price = 500
-
-The UnitPrice of the earlier sale will remain 500.
-
 ---
 
 # 9. Payment Management Module
-
-The job of the Payment Module is to receive payments from customers or make payments to suppliers.
 
 ### Payment Model
 
@@ -315,31 +303,9 @@ public class Payment
 }
 ```
 
-### Payment Calculation
-
-Due Amount = Total Amount - Paid Amount
-
-Example:
-
-- Total Amount = 1000
-- Paid Amount = 600
-- Due Amount = 400
-
-When the customer pays the 400 later, the previous due becomes fully paid.
-
-### Important Concept
-
-To pay a customer's previous due, a new sale does not need to be created.
-
-The history of every payment must be stored separately.
-
-For purchases, a separate model such as PurchasePayment can be used to make payments to the supplier.
-
 ---
 
 # 10. Sales Return Module
-
-When a customer returns a product, a Sales Return must be processed.
 
 ### SaleReturn Model
 
@@ -373,25 +339,9 @@ public class SaleReturnDetail
 - The customer must be given a Refund or an Account Adjustment.
 - A Return must always be linked to the original Sale.
 
-### Return Quantity Validation
-
-Example:
-
-- Purchased Quantity = 5
-- Already Returned = 2
-- Maximum Returnable = 3
-
-If the customer wants to return 4, it must be rejected.
-
-Formula:
-
-Maximum Returnable = Purchased Quantity - Already Returned Quantity
-
 ---
 
 # 11. Product Booking Module
-
-Booking means temporarily reserving some products for a customer.
 
 ### ProductBooking Model
 
@@ -408,47 +358,9 @@ public class ProductBooking
 }
 ```
 
-### Stock Calculation
-
-Available Stock = Total Stock - Reserved Stock
-
-Example:
-
-- Total Stock = 10
-- Reserved Stock = 3
-- Available Stock = 7
-
-The customer can buy at most 7 products.
-
-### Booking Expiry Logic
-
-When a booking expires:
-
-- Booking Status = Expired
-- Reserved Quantity decreases
-- Available Stock increases
-
-A booking does not reduce the physical stock. Only the available stock decreases.
-
 ---
 
 # 12. Stock Management Module
-
-Stock Management handles the product's Stock In, Stock Out, and Current Stock.
-
-### Possible Models
-
-- Stock
-- StockTransaction
-
-### Stock Transaction Example
-
-| Transaction | Quantity | Stock Effect |
-|---|---:|---|
-| Purchase Receive | 20 | +20 |
-| Sales | 5 | -5 |
-| Sales Return | 2 | +2 |
-| Stock Adjustment | 3 | Depends on adjustment |
 
 ### Business Logic
 
@@ -461,8 +373,6 @@ Stock Management handles the product's Stock In, Stock Out, and Current Stock.
 ---
 
 # 13. Reports Module
-
-The job of the Reports Module is to retrieve the required information from the various tables in the database.
 
 ### Total Sales Report
 
@@ -485,8 +395,6 @@ Calculation:
 SELECT SUM(Amount)
 FROM Payment;
 ```
-
-**Important:** Total Sales and Actual Payment Received are not the same thing.
 
 ### Current Stock Report
 
@@ -557,28 +465,3 @@ So far, I have understood the following:
 - Product Booking and Reserved Stock.
 - Purchase Receiving and Partial Receiving.
 - Which model to take the data from for each report.
-
----
-
-# 17. Next Learning Plan
-
-In the next step, I will learn each module separately and in detail.
-
-For each module, I will practice the following:
-
-1. Required Models
-2. The Properties of each Model
-3. Database Relationships
-4. Create, Edit, List, and Details Forms
-5. Business Logic
-6. Validation
-7. Backend API
-8. Database Design
-9. Real-world Workflow
-10. Practical C# Coding
-
-### Starting Module: Product Management
-
-In the next lesson, I will start with the Product Management Module.
-
-Goal: to be able to design and implement, by myself, the Product Management Module of a real-world Sales Management Software.
