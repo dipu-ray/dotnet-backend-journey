@@ -196,6 +196,7 @@ dotnet-backend-journey/
 | 51  | Education ERP (SaaS): Test Report			 | [Day-51](week-08/day-51) |
 | 52  | Education ERP (SaaS): Test Report			 | [Day-52](week-08/day-52) |
 | 53  | Education ERP (SaaS): Test Report			 | [Day-53](week-08/day-53) |
+| 54  | Sales Management Software – Upskilling 		 | [Day-54](week-08/day-54) |
 
 </details>
 
