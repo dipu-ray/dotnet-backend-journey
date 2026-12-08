@@ -186,7 +186,7 @@ dotnet-backend-journey/
 </details>
 
 <details>
-<summary><b>Week 08</b> — Education ERP, C# OOP</summary>
+<summary><b>Week 08</b> — ERP, OOP, Analysis & C# Advanced</summary>
 
 <br>
 
