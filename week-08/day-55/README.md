@@ -72,8 +72,6 @@ Today's work covered the **whole backend** of the system, from the solution setu
 | **Swagger / OpenAPI** | API documentation and testing |
 | **Visual Studio** | IDE |
 
-**Planned frontend:** HTML, CSS, Bootstrap, and JavaScript.
-
 ---
 
 ## 4. Architecture
