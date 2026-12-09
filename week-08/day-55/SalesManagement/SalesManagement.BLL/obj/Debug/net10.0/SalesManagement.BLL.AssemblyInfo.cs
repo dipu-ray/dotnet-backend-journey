@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SalesManagement.BLL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6cc383c1d9786c07c93e29f2e884aaef9f1c875")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d86ecb5d0ddaa1cb5506b95a6e9016d14e1d302")]
 [assembly: System.Reflection.AssemblyProductAttribute("SalesManagement.BLL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SalesManagement.BLL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
