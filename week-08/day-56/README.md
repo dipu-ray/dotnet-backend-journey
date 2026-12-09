@@ -1,8 +1,8 @@
 # Sales Management System: Final Project Documentation
 
-**Date:** 9 December 2026
-**Project:** Sales Management System (General Trading Business)
-**Status:** **Completed**
+**Date:** 9 December 2026  
+**Project:** Sales Management System (General Trading Business)  
+**Status:** **Completed**  
 **Stack:** ASP.NET Core Web API (.NET 10), Entity Framework Core, SQL Server, HTML, CSS, Bootstrap, JavaScript
 
 > **About this document:** the project facts (features, technology, structure, endpoints, testing, and status) come from the project README. Sections marked **Illustrative** show concepts with **example code or example data**. The real property names and code in the project may differ, so confirm them against the source.
@@ -19,10 +19,6 @@
 - [9. API Reference](#9-api-reference)
 - [10. Frontend and API Integration](#10-frontend-and-api-integration)
 - [11. Final Testing](#11-final-testing)
-- [12. How to Run the Project](#12-how-to-run-the-project)
-- [13. Troubleshooting](#13-troubleshooting)
-- [14. Project Completion Status](#14-project-completion-status)
-- [15. Possible Future Improvements](#15-possible-future-improvements)
 - [16. Conclusion](#16-conclusion)
 
 ---
@@ -527,104 +523,6 @@ The following functions were **tested successfully**:
 | 16 | Dashboard Data Display | Pass |
 
 **Testing result:** all tested functions work as expected.
-
-### Extra test ideas (suggestions)
-
-| Test | Expected |
-|------|----------|
-| Sell **exactly the available stock** | The sale is allowed and the stock becomes `0` |
-| Sell **one more than the available stock** | The sale is rejected |
-| **Discount larger than the total** | Rejected, or handled with a clear message |
-| **Quantity `0` or negative**, or a negative price | Rejected |
-| Delete a **product or customer that is used in a sale** | Blocked or handled with a clear message |
-| **Two sales of the same product** at the same time | The stock stays correct |
-| A sale that **fails halfway** | **Nothing is saved**, and the stock is unchanged (transaction) |
-
----
-
-## 12. How to Run the Project
-
-### Step 1: Open the backend
-
-Open **`SalesManagement.API`** in Visual Studio.
-
-### Step 2: Configure the database
-
-Check the **SQL Server connection string** in **`appsettings.json`**, and make sure the database connection is configured correctly.
-
-### Step 3: Run the API
-
-Run the **`SalesManagement.API`** project, and open **Swagger**:
-
-```text
-https://localhost:7212/swagger
-```
-
-### Step 4: Run the frontend
-
-Open the following file in a browser **using a local development server**:
-
-```text
-SalesManagement.UI/index.html
-```
-
-**Make sure the API is running before using the frontend.**
-
-### Order to remember
-
-```
-Database configured  ->  API running  ->  Frontend opened (through a local server)
-```
-
----
-
-## 13. Troubleshooting
-
-| Problem | Possible cause and fix |
-|---------|------------------------|
-| The frontend shows **no data** | The **API is not running**, or `API_BASE_URL` is wrong |
-| Browser console shows a **CORS error** | The API must **allow the frontend's address** (origin). Check the CORS settings in `Program.cs` |
-| Browser shows a **certificate warning** for `https://localhost:7212` | **Trust the development certificate** (`dotnet dev-certs https --trust`) |
-| The **database connection fails** | Check the **connection string** and that **SQL Server** is running |
-| A sale is **rejected** | The **stock is not sufficient**, so check the product's current stock |
-| **Swagger does not open** | Check that `SalesManagement.API` is the **startup project** and the **port** matches |
-| **Delete fails** | The record is **used by a sale**, so it cannot be deleted |
-
----
-
-## 14. Project Completion Status
-
-| Module | Status |
-|--------|--------|
-| Product Management | **Completed** |
-| Customer Management | **Completed** |
-| Sales Management | **Completed** |
-| Stock Validation | **Completed** |
-| Invoice Details | **Completed** |
-| Invoice Print | **Completed** |
-| Basic Dashboard | **Completed** |
-| Final Testing | **Completed** |
-
-**Project status: Completed**
-
----
-
-## 15. Possible Future Improvements
-
-These are **suggestions** for extending the project.
-
-| Area | Idea |
-|------|------|
-| **Customer dues** | Use the **opening balance** and **payments** to track customer dues |
-| **Purchases** | Add a **Purchase module** with suppliers, to **increase stock** from purchases |
-| **Sales return** | Add **returns**, which increase the stock again |
-| **Reports** | Sales reports by date, best-selling products, and stock reports |
-| **Security** | **Login** and **roles** (authentication and authorization) |
-| **Validation** | Server-side and client-side validation for every form |
-| **Paging and search** | For the product, customer, and sale lists |
-| **Concurrency** | Protect the stock from **simultaneous sales** (for example with a row version) |
-| **Testing** | **Unit tests** for the services |
-| **Deployment** | Publish the API and the frontend to a server |
 
 ---
 
