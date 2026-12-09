@@ -1,0 +1,38 @@
+body {
+    background-color: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    min-height: 60px;
+}
+
+/* Sidebar */
+.nav-link {
+    color: #333;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+    .nav-link:hover,
+    .nav-link.active {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+/* Dashboard Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card h3 {
+    font-weight: bold;
+    color: #0d6efd;
+}
