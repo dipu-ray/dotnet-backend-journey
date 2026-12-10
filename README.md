@@ -186,7 +186,7 @@ dotnet-backend-journey/
 </details>
 
 <details>
-<summary><b>Week 08</b> — ERP, OOP, Analysis & C# Advanced</summary>
+<summary><b>Week 08</b> — ERP, OOP & Building Applications</summary>
 
 <br>
 
@@ -199,6 +199,17 @@ dotnet-backend-journey/
 | 54  | Sales Management Software – Upskilling 		 | [Day-54](week-08/day-54) |
 | 55  | Sales Management Software - Development 	 | [Day-55](week-08/day-55) |
 | 56  | Sales Management Software - Completion 		 | [Day-56](week-08/day-56) |
+
+</details>
+
+<details>
+<summary><b>Week 09</b> — Developed Applications</summary>
+
+<br>
+
+| Day | Topic                                        | Notes                    |
+| :-- | :------------------------------------------- | :----------------------- |
+| 57  | Sales Management Software - UI Upgrade		 | [Day-57](week-09/day-57) |
 
 </details>
 
