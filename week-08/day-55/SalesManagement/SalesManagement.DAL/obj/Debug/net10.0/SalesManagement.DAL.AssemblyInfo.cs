@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SalesManagement.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6cc383c1d9786c07c93e29f2e884aaef9f1c875")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c56d865d4af221f2ad98dcc4a4781a5d54b76e54")]
 [assembly: System.Reflection.AssemblyProductAttribute("SalesManagement.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SalesManagement.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
