@@ -210,6 +210,7 @@ dotnet-backend-journey/
 | Day | Topic                                        | Notes                    |
 | :-- | :------------------------------------------- | :----------------------- |
 | 57  | Sales Management Software - UI Upgrade		 | [Day-57](week-09/day-57) |
+| 58  | Sales Management Software - Sales Module	 | [Day-58](week-09/day-58) |
 
 </details>
 
