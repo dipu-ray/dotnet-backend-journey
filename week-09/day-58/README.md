@@ -644,25 +644,3 @@ ORDER BY PaymentDate;
 | 1 | Test **customer changes on a sale without payment history** |
 | 2 | **Verify other Sale Update scenarios** |
 | 3 | **Continue improving and testing** the Sales module |
-
-### Suggested test cases (Proposed)
-
-| Area | Test | Expected result |
-|------|------|-----------------|
-| **Update** | Change the customer on a sale **without payment history** | **Accepted** |
-| **Update** | Change only the **notes** or the **sale date** on a sale **with** payments | Accepted |
-| **Update** | A discount that makes the **net amount lower than the paid amount** | **Rejected** (rule 9) |
-| **Update** | Update a **cancelled** sale | **Rejected** (rule 11) |
-| **Update** | Update a sale that **does not exist** | `404 Not Found` |
-| **Update** | A **negative discount** | **Rejected** (rule 4) |
-| **Payment** | Payment of **zero** or a **negative** amount | **Rejected** (rule 5) |
-| **Payment** | A payment **exactly equal to the due** | Accepted, and the status becomes **Paid** |
-| **Payment** | A payment on an **already Paid** sale | **Rejected** (nothing is due) |
-| **Cancellation** | Cancel an **unpaid** sale | Accepted, and the **stock is restored** |
-| **Cancellation** | Cancel a sale **with payment history** | **Rejected** |
-| **Cancellation** | Cancel a sale **with a return** | **Rejected** |
-| **Return** | Return the **full remaining quantity** | Accepted |
-| **Return** | Return **more than the remaining** quantity | **Rejected** |
-| **Return** | Return a **damaged** product | Accepted, and the **stock is not increased** |
-| **Return** | Return a **good** product | Accepted, and the **stock is increased** |
-| **Consistency** | Run the **paid amount vs payments total** query after the tests | No inconsistent rows |
