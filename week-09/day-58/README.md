@@ -1,7 +1,6 @@
 # Sales Management System: Sales Module
 
-**Development Documentation**
-**Last updated:** 11 December 2026
+**Date:** 11 December 2026
 
 > **About this document:** the features, business rules, endpoints, and test results come from the development notes. Sections marked **Illustrative** add code sketches, example data, and queries to explain the logic. The real class names, table names, and values in the project may differ, so confirm them against the source.
 
@@ -667,7 +666,3 @@ ORDER BY PaymentDate;
 | **Return** | Return a **damaged** product | Accepted, and the **stock is not increased** |
 | **Return** | Return a **good** product | Accepted, and the **stock is increased** |
 | **Consistency** | Run the **paid amount vs payments total** query after the tests | No inconsistent rows |
-
----
-
-**Documentation status:** updated through **11 December 2026**.
