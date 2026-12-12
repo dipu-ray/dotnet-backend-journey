@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/SalesManagement.UI/" />
+  <Project Path="SalesManagement.API/SalesManagement.API.csproj" />
+  <Project Path="SalesManagement.BLL/SalesManagement.BLL.csproj" />
+  <Project Path="SalesManagement.DAL/SalesManagement.DAL.csproj" />
+  <Project Path="SalesManagement.IntegrationTests/SalesManagement.IntegrationTests.csproj" Id="267aeaba-d39d-4b63-9455-666123e53f6f" />
+  <Project Path="SalesManagement.Model/SalesManagement.Model.csproj" />
+</Solution>

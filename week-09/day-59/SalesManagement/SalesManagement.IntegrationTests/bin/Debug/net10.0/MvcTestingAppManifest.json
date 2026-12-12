@@ -1,0 +1,6 @@
+{
+  "SalesManagement.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API",
+  "SalesManagement.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL",
+  "SalesManagement.DAL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.DAL",
+  "SalesManagement.Model, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model"
+}

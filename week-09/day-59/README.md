@@ -1,9 +1,9 @@
 # Daily Development Documentation: Purchase Management
 
-**Project:** Sales Management System
-**Date:** 12 December 2026
-**Module:** Purchase Management
-**Technology:** C#, ASP.NET Core Web API, Entity Framework Core, SQL Server
+**Project:** Sales Management System  
+**Date:** 12 December 2026  
+**Module:** Purchase Management  
+**Technology:** C#, ASP.NET Core Web API, Entity Framework Core, SQL Server  
 **Status:** Backend and API controller completed. API testing is pending.
 
 > **About this document:** the work items, endpoints, business logic, build result, and pending tasks come from today's development notes. Sections marked **Illustrative** or **Proposed** add examples, code sketches, and suggestions to explain the logic. The real class names, property names, and values in the project may differ, so confirm them against the source.

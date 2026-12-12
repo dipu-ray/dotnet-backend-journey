@@ -1,0 +1,536 @@
+@baseUrl = https://localhost:7212
+
+### Get All Sales
+GET {{baseUrl}}/api/Sales
+Accept: application/json
+
+### Cancel Sale - ID 3
+PUT {{baseUrl}}/api/Sales/3/cancel
+Content-Type: application/json
+
+{
+    "cancellationReason": "Testing sale cancellation"
+}
+
+### Check Cancelled Sale
+GET {{baseUrl}}/api/Sales/3
+
+### Check Keyboard Stock
+GET {{baseUrl}}/api/Products/3
+
+### Check Cancelled Sale
+GET {{baseUrl}}/api/Sales/3
+
+### Try Cancelling Already Cancelled Sale
+PUT {{baseUrl}}/api/Sales/3/cancel
+Content-Type: application/json
+
+{
+    "cancellationReason": "Trying to cancel again"
+}
+
+### Get All Sales - Find Completed Sale
+GET {{baseUrl}}/api/Sales
+Accept: application/json
+
+### Partial Sale Return - INV-005
+POST {{baseUrl}}/api/SalesReturn
+Content-Type: application/json
+
+{
+    "saleId": 5,
+    "paymentMethod": 1,
+    "returnReason": "Customer returned one keyboard for testing",
+    "notes": "Partial return test",
+    "items": [
+        {
+            "saleDetailId": 4,
+            "quantity": 1,
+            "condition": 1
+        }
+    ]
+}
+
+### Check Sale Status After Return
+GET {{baseUrl}}/api/Sales/5
+Accept: application/json
+
+### Check Keyboard Stock
+GET {{baseUrl}}/api/Products/3
+Accept: application/json
+
+### Get Returns By Sale ID
+GET {{baseUrl}}/api/SalesReturn/sale/5
+Accept: application/json
+
+### Second Partial Return - Customer Credit
+POST {{baseUrl}}/api/SalesReturn
+Content-Type: application/json
+
+{
+    "saleId": 5,
+    "paymentMethod": 2,
+    "returnReason": "Customer returned one wireless mouse",
+    "notes": "Customer credit test",
+    "items": [
+        {
+            "saleDetailId": 5,
+            "quantity": 1,
+            "condition": 1
+        }
+    ]
+}
+
+### Check Wireless Mouse Stock
+GET {{baseUrl}}/api/Products/4
+Accept: application/json
+
+### Get All Returns For INV-005
+GET {{baseUrl}}/api/SalesReturn/sale/5
+Accept: application/json
+
+### Final Return - Remaining Items
+POST {{baseUrl}}/api/SalesReturn
+Content-Type: application/json
+
+{
+    "saleId": 5,
+    "paymentMethod": 1,
+    "returnReason": "Customer returned all remaining products",
+    "notes": "Final return test",
+    "items": [
+        {
+            "saleDetailId": 4,
+            "quantity": 2,
+            "condition": 1
+        },
+        {
+            "saleDetailId": 5,
+            "quantity": 4,
+            "condition": 1
+        }
+    ]
+}
+
+### Check Fully Returned Sale
+GET {{baseUrl}}/api/Sales/5
+Accept: application/json
+
+### Check Final Keyboard Stock
+GET {{baseUrl}}/api/Products/3
+Accept: application/json
+
+### Check Final Mouse Stock
+GET {{baseUrl}}/api/Products/4
+Accept: application/json
+
+### Try Return On Fully Returned Sale
+POST {{baseUrl}}/api/SalesReturn
+Content-Type: application/json
+
+{
+    "saleId": 5,
+    "paymentMethod": 1,
+    "returnReason": "Testing duplicate return prevention",
+    "items": [
+        {
+            "saleDetailId": 4,
+            "quantity": 1,
+            "condition": 1
+        }
+    ]
+}
+
+### Create Sale For Damaged Return Test
+POST {{baseUrl}}/api/Sales
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-DAMAGE-001",
+    "customerId": 3,
+    "discount": 0,
+    "notes": "Damaged product return testing",
+    "items": [
+        {
+            "productId": 3,
+            "quantity": 1,
+            "unitPrice": 700
+        },
+        {
+            "productId": 4,
+            "quantity": 1,
+            "unitPrice": 650
+        }
+    ]
+}
+
+### Damaged Keyboard Return Test
+POST {{baseUrl}}/api/SalesReturn
+Content-Type: application/json
+
+{
+    "saleId": 15,
+    "paymentMethod": 1,
+    "returnReason": "Keyboard returned in damaged condition",
+    "notes": "Testing damaged product stock handling",
+    "items": [
+        {
+            "saleDetailId": 21,
+            "quantity": 1,
+            "condition": 2
+        }
+    ]
+}
+
+### Check Damaged Keyboard Stock
+GET {{baseUrl}}/api/Products/3
+Accept: application/json
+
+### Check Damaged Return Sale Status
+GET {{baseUrl}}/api/Sales/15
+Accept: application/json
+
+### Check Wireless Mouse Stock
+GET {{baseUrl}}/api/Products/4
+Accept: application/json
+
+### Test Over Return Validation
+POST {{baseUrl}}/api/SalesReturn
+Content-Type: application/json
+
+{
+    "saleId": 15,
+    "paymentMethod": 1,
+    "returnReason": "Testing over return validation",
+    "items": [
+        {
+            "saleDetailId": 21,
+            "quantity": 1,
+            "condition": 1
+        }
+    ]
+}
+
+### Test Sale Date Fix
+POST {{baseUrl}}/api/Sales
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-DATE-TEST-001",
+    "customerId": 3,
+    "discount": 0,
+    "notes": "Testing sale date fix",
+    "items": [
+        {
+            "productId": 3,
+            "quantity": 1,
+            "unitPrice": 700
+        }
+    ]
+}
+
+### Verify Sale Date
+GET {{baseUrl}}/api/Sales/16
+Accept: application/json
+
+### Get Customer Credit Balance
+GET {{baseUrl}}/api/Customers/3/credit-balance
+Accept: application/json
+
+### Create Sale - Payment Test (No Payment)
+POST {{baseUrl}}/api/Sales
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-TEST-001",
+    "customerId": 3,
+    "saleDate": "2026-12-11",
+    "discount": 0,
+    "notes": "Testing sale without payment",
+    "items": [
+        {
+            "productId": 3,
+            "quantity": 1,
+            "unitPrice": 700
+        }
+    ]
+}
+
+### Create Sale - Cash Payment
+POST {{baseUrl}}/api/Sales
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-CASH-001",
+    "customerId": 3,
+    "saleDate": "2026-12-11",
+    "discount": 0,
+    "notes": "Testing cash payment",
+    "items": [
+        {
+            "productId": 3,
+            "quantity": 1,
+            "unitPrice": 700
+        }
+    ],
+    "payments": [
+        {
+            "paymentMethod": 1,
+            "amount": 700
+        }
+    ]
+}
+
+### Create Sale - Customer Credit Payment
+POST {{baseUrl}}/api/Sales
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-CREDIT-001",
+    "customerId": 3,
+    "saleDate": "2026-12-11",
+    "discount": 0,
+    "notes": "Testing customer credit payment",
+    "items": [
+        {
+            "productId": 3,
+            "quantity": 1,
+            "unitPrice": 500
+        }
+    ],
+    "payments": [
+        {
+            "paymentMethod": 2,
+            "amount": 500
+        }
+    ]
+}
+
+### Check Customer Credit Balance After Payment
+GET {{baseUrl}}/api/Customers/3/credit-balance
+Accept: application/json
+
+### Create Sale - Cash + Customer Credit
+POST {{baseUrl}}/api/Sales
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-SPLIT-001",
+    "customerId": 3,
+    "saleDate": "2026-12-11",
+    "discount": 0,
+    "notes": "Testing split payment",
+    "items": [
+        {
+            "productId": 3,
+            "quantity": 1,
+            "unitPrice": 700
+        }
+    ],
+    "payments": [
+        {
+            "paymentMethod": 1,
+            "amount": 600
+        },
+        {
+            "paymentMethod": 2,
+            "amount": 100
+        }
+    ]
+}
+
+### Check Final Customer Credit Balance
+GET {{baseUrl}}/api/Customers/3/credit-balance
+Accept: application/json
+
+### Add Partial Payment To Existing Sale
+POST {{baseUrl}}/api/Sales/17/payments
+Content-Type: application/json
+
+{
+    "paymentMethod": 1,
+    "amount": 300
+}
+
+### Add Customer Credit Payment To Existing Sale
+POST {{baseUrl}}/api/Sales/17/payments
+Content-Type: application/json
+
+{
+    "paymentMethod": 2,
+    "amount": 40
+}
+
+### Test Overpayment Validation
+POST {{baseUrl}}/api/Sales/17/payments
+Content-Type: application/json
+
+{
+    "paymentMethod": 1,
+    "amount": 400
+}
+
+### Test Insufficient Customer Credit
+POST {{baseUrl}}/api/Sales/17/payments
+Content-Type: application/json
+
+{
+    "paymentMethod": 2,
+    "amount": 10
+}
+
+### Get All Customers
+GET {{baseUrl}}/api/Customers
+Accept: application/json
+
+### Test: Prevent Customer Change After Payment
+PUT {{baseUrl}}/api/Sales/17
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-TEST-001",
+    "customerId": 8,
+    "saleDate": "2026-12-11T00:00:00",
+    "discount": 0,
+    "notes": "Testing customer change validation"
+}
+
+### Check Sale 17
+GET {{baseUrl}}/api/Sales/17
+Accept: application/json
+
+### Check Sale 16 Before Customer Update
+GET {{baseUrl}}/api/Sales/16
+Accept: application/json
+
+### Update Sale 16 - Change Customer
+PUT {{baseUrl}}/api/Sales/16
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-DATE-TEST-001",
+    "customerId": 8,
+    "saleDate": "2026-12-11T16:05:15.2639511",
+    "discount": 0.00,
+    "notes": "Testing customer change before payment"
+}
+
+### Verify Sale 16 Customer Change
+GET {{baseUrl}}/api/Sales/16
+Accept: application/json
+
+### Check Sale 17 Before Net Amount Validation
+GET {{baseUrl}}/api/Sales/17
+Accept: application/json
+
+### Test Net Amount Below Paid Amount
+PUT {{baseUrl}}/api/Sales/17
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-TEST-001",
+    "customerId": 3,
+    "saleDate": "2026-12-11T00:00:00",
+    "discount": 400.00,
+    "notes": "Testing net amount validation"
+}
+
+### Verify Sale 17 After Update
+GET {{baseUrl}}/api/Sales/17
+Accept: application/json
+
+### Restore Sale 17
+PUT {{baseUrl}}/api/Sales/17
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-TEST-001",
+    "customerId": 3,
+    "saleDate": "2026-12-11T00:00:00",
+    "discount": 0.00,
+    "notes": "Testing customer change validation"
+}
+
+### Test Discount Greater Than Total Amount
+PUT {{baseUrl}}/api/Sales/16
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-DATE-TEST-001",
+    "customerId": 8,
+    "saleDate": "2026-12-11T16:05:15.2639511",
+    "discount": 800.00,
+    "notes": "Testing discount validation"
+}
+
+### Verify Sale 16
+GET {{baseUrl}}/api/Sales/16
+Accept: application/json
+
+### Get All Sales
+GET {{baseUrl}}/api/Sales
+Accept: application/json
+
+### Test Update Cancelled Sale
+PUT {{baseUrl}}/api/Sales/3
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-001-UPDATED",
+    "customerId": 3,
+    "saleDate": "2026-12-09T16:30:00",
+    "discount": 100.00,
+    "notes": "Testing cancelled sale update"
+}
+
+### Test Update Notes of Paid Sale
+PUT {{baseUrl}}/api/Sales/17
+Content-Type: application/json
+
+{
+    "invoiceNumber": "INV-PAY-TEST-001",
+    "customerId": 3,
+    "saleDate": "2026-12-11T00:00:00",
+    "discount": 0.00,
+    "notes": "Testing notes update after payment"
+}
+
+### Get Invoice By Sale ID
+GET {{baseUrl}}/api/Sales/17/invoice
+Accept: application/json
+
+### Get Sale By ID
+GET {{baseUrl}}/api/Sales/17
+Accept: application/json
+
+### Get All Sales - Invoice Verification
+GET {{baseUrl}}/api/Sales
+Accept: application/json
+
+### Get Invoice By Sale ID - 17
+GET {{baseUrl}}/api/Sales/17/invoice
+Accept: application/json
+
+### Test Invoice - Nonexistent Sale ID
+GET {{baseUrl}}/api/Sales/9999/invoice
+Accept: application/json
+
+### Test Invoice - Cancelled Sale
+GET {{baseUrl}}/api/Sales/3/invoice
+Accept: application/json
+
+### Test Invoice - Fully Returned Sale
+GET {{baseUrl}}/api/Sales/5/invoice
+Accept: application/json
+
+### Test Invoice - Partially Paid Sale
+GET {{baseUrl}}/api/Sales/19/invoice
+Accept: application/json
+
+### Test Invoice - Fully Paid Sale
+GET {{baseUrl}}/api/Sales/18/invoice
+Accept: application/json
+
+### Test Invoice - Split Payment Sale
+GET {{baseUrl}}/api/Sales/20/invoice
+Accept: application/json
