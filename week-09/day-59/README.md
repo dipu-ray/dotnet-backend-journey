@@ -15,7 +15,6 @@
 - [4. API Reference](#4-api-reference)
 - [5. Build and Verification](#5-build-and-verification)
 - [6. Pending Tasks](#6-pending-tasks)
-- [7. Testing Plan for the Pending Tasks](#7-testing-plan-for-the-pending-tasks)
 - [8. Conclusion](#8-conclusion)
 
 ---
@@ -355,67 +354,6 @@ At the end of today's development, **Build Solution** was run **several times** 
 | 6 | **Verify the product stock** and the **Supplier Ledger balance** |
 | 7 | Create a **Supplier Ledger API** if needed |
 | 8 | Implement **Purchase Return Management** in the next phase |
-
----
-
-## 7. Testing Plan for the Pending Tasks
-
-### Suggested order of tests (Proposed)
-
-| Step | Test | What to verify |
-|------|------|----------------|
-| 1 | **Create** a purchase **without payment** | The stock increases, the product purchase price is updated, the ledger shows a **Credit** equal to the net amount, and the payment status is **Unpaid** |
-| 2 | **Create** a purchase **with an initial payment** | Besides step 1: a **PurchasePayment** and a **Debit** entry exist, and the status is **Partially Paid** (or **Paid**) |
-| 3 | Get the **details** and the **invoice** | The data matches what was created |
-| 4 | Add an **additional payment** | The paid amount and the status change, and a new **Debit** is added |
-| 5 | Try an **overpayment** (more than the due) | Rejected |
-| 6 | **Update** a purchase | The stock and the ledger are corrected |
-| 7 | **Cancel** a purchase | The stock is reversed and the ledger is adjusted |
-| 8 | **Verify** the final stock and the supplier balance | Both match the expected values |
-
-### Verification queries (Illustrative, adjust the names)
-
-```sql
--- Product stock and the latest purchase price
-SELECT Id, Name, CurrentStock, PurchasePrice
-FROM Products
-WHERE Id IN (1, 2);
-```
-
-```sql
--- Supplier payable from the ledger
-SELECT
-    SUM(CASE WHEN TransactionType = 'Credit' THEN Amount ELSE 0 END)
-  - SUM(CASE WHEN TransactionType = 'Debit'  THEN Amount ELSE 0 END) AS SupplierPayable
-FROM SupplierCreditTransactions
-WHERE SupplierId = 1;
-```
-
-```sql
--- A purchase's paid amount should equal the sum of its payments (no rows = consistent)
-SELECT pu.Id, pu.PaidAmount, ISNULL(SUM(pp.Amount), 0) AS PaymentsTotal
-FROM Purchases pu
-LEFT JOIN PurchasePayments pp ON pp.PurchaseId = pu.Id
-GROUP BY pu.Id, pu.PaidAmount
-HAVING pu.PaidAmount <> ISNULL(SUM(pp.Amount), 0);
-```
-
-### Test case matrix (Proposed)
-
-| Area | Test | Expected result |
-|------|------|-----------------|
-| Create | Purchase with **two or more products** | The stock of each product increases |
-| Create | A **zero or negative** quantity or price | Rejected |
-| Create | A purchase **without any product** | Rejected |
-| Create | A **supplier that does not exist** | Rejected (`400` or `404`) |
-| Payment | An **initial payment greater than the net amount** | Rejected |
-| Payment | A payment **exactly equal to the due** | Accepted, and the status becomes **Paid** |
-| Payment | A payment on an **already paid** purchase | Rejected |
-| Update | Change a **quantity or a unit price** | The stock and the ledger are corrected |
-| Cancel | Cancel an **unpaid** purchase | The stock is reversed, and the ledger is adjusted |
-| Cancel | Cancel a purchase **whose stock was already sold** | Handled with a clear result (no negative stock) |
-| Cancel | Cancel an **already cancelled** purchase | Rejected |
-| Consistency | Compare the **ledger balance** with the **purchase due amounts** | They agree |
 
 ---
 
