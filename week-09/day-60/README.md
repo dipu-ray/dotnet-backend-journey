@@ -1,6 +1,6 @@
 # Farm Management System: Work Report
 
-**Date:** 13 December 2026
+**Date:** 13 December 2026  
 **System:** Farm Management System
 
 > **Note:** I do not have the screens or data of the system, so this report describes **what each module and page is for**, the **typical fields and rules**, and how the modules **connect**, and it has **fill-in spaces** (`[ ... ]`) for what was actually done and found. Examples and numbers are **illustrative**.
@@ -14,11 +14,6 @@
 - [6. Cow & Qurbani](#6-cow--qurbani)
 - [7. Account](#7-account)
 - [8. Report Module](#8-report-module)
-- [9. How the Modules Connect](#9-how-the-modules-connect)
-- [10. Worked Example Across the Modules](#10-worked-example-across-the-modules)
-- [11. Verification Checklist](#11-verification-checklist)
-- [12. Observations, Issues, and Next Steps](#12-observations-issues-and-next-steps)
-- [Glossary](#glossary)
 - [Summary](#summary)
 
 ---
@@ -261,114 +256,6 @@ Cow Sale  ->  animal status = Sold  +  income / customer due
 | Cow Sale | Received Voucher | The payments received for the sale |
 | Item Purchase | Expense Voucher | The payments made to suppliers |
 | Vouchers and sales | Ledger Summary | Every entry appears in the ledger |
-
----
-
-## 10. Worked Example Across the Modules
-
-> **Illustrative.** The numbers show how the modules connect. They are not data from the system.
-
-| # | Event | Module | Effect |
-|---|-------|--------|--------|
-| 1 | Buy 20 bags of feed at 1,500 = **30,000**. Pay 20,000, due 10,000 | **Item Purchase** + **Expense Voucher** (20,000) | Feed stock +20 bags. Supplier payable 10,000 |
-| 2 | Use 5 bags of feed for the cows (**7,500**) | **Feed Records** | Feed stock −5 bags. Feed cost 7,500 |
-| 3 | Collect 120 litres of milk | **Farm Production** | Production recorded |
-| 4 | Sell cow **C-101** for **150,000**. Advance 50,000 | **Cow Sale** + **Received Voucher** (50,000) | Animal status Sold. Customer due 100,000 |
-| 5 | Receive the remaining 100,000 | **Received Voucher** | Customer due 0 |
-| 6 | Pay 5,000 for medicine in cash | **Expense Voucher** | Medicine expense 5,000 |
-
-### Resulting Ledger Summary (Illustrative)
-
-Opening position: **Cash 200,000** (owner's capital 200,000).
-
-| Account | Opening | Debit | Credit | Closing |
-|---------|--------:|------:|-------:|--------:|
-| Cash | 200,000 | 150,000 | 25,000 | **325,000 Dr** |
-| Customer Receivable | 0 | 150,000 | 150,000 | 0 |
-| Feed Stock | 0 | 30,000 | 7,500 | **22,500 Dr** |
-| Feed Expense | 0 | 7,500 | 0 | **7,500 Dr** |
-| Medicine Expense | 0 | 5,000 | 0 | **5,000 Dr** |
-| Supplier Payable | 0 | 20,000 | 30,000 | **10,000 Cr** |
-| Cow Sales Income | 0 | 0 | 150,000 | **150,000 Cr** |
-| Owner's Capital | 200,000 Cr | 0 | 0 | **200,000 Cr** |
-| **Total of the period** | | **362,500** | **362,500** | Balanced |
-
-**Reading it**
-- Cash: `200,000 + 150,000 received − 25,000 paid (20,000 to the supplier + 5,000 for medicine) = 325,000`.
-- The debit and credit totals are equal (**362,500**), so the books balance.
-- **Profit of the period (simple):** income `150,000` − expenses `7,500 + 5,000` = **`137,500`**.
-
----
-
-## 11. Verification Checklist
-
-| Check | Result |
-|-------|--------|
-| **Animal Setup** lists appear in the **Animal Details** dropdowns | [ ] |
-| An animal's **tag is unique** (a duplicate is rejected) | [ ] |
-| **Feed Records** reduce the **feed stock** | [ ] |
-| **Semen Info** usage reduces the **semen stock** | [ ] |
-| **Animal Report** matches the entered animals | [ ] |
-| **Farm Production** totals are correct | [ ] |
-| **Item Purchase**: total, paid, and due are calculated correctly | [ ] |
-| **Item Purchase** increases the stock | [ ] |
-| **Cow Sale**: due = price − paid | [ ] |
-| A **sold animal** changes status and **cannot be sold again** | [ ] |
-| **Sale List** totals (sales, received, due) are correct | [ ] |
-| **Received Voucher** and **Expense Voucher** have unique numbers | [ ] |
-| Voucher amounts appear in the **Ledger Summary** | [ ] |
-| **Ledger Summary**: total debit equals total credit | [ ] |
-| Invalid input (negative amount, letters, empty required fields) shows a **validation message** | [ ] |
-
----
-
-## 12. Observations, Issues, and Next Steps
-
-### Observations
-
-| Area | What I noticed |
-|------|----------------|
-| Animals | [ ] |
-| Production and Purchase | [ ] |
-| Cow & Qurbani | [ ] |
-| Accounts and Ledger | [ ] |
-| Good features | [ ] |
-| Missing features | [ ] |
-
-### Issues found
-
-| # | Module / page | Issue | Severity | Status |
-|---|---------------|-------|----------|--------|
-| 1 | [ ] | [ ] | [ ] | [ ] |
-
-### Questions to ask
-
-- [ ] How does the **Cow Sale** connect to the **Received Voucher** (automatic or manual)?
-- [ ] Are the **feed stock** and the **semen stock** reduced automatically?
-- [ ] Can the **Ledger Summary** be filtered by account group, and exported?
-- [ ] [Your question]
-
-### Next steps
-
-- [ ] Enter more data and test the **Qurbani season** flow (booking, advance, delivery, and the remaining payment)
-- [ ] Compare the **Ledger Summary** with the vouchers by hand
-- [ ] Test the **reports** with filters and date ranges
-- [ ] Test the remaining modules of the system
-
----
-
-## Glossary
-
-| Term | Meaning |
-|------|---------|
-| **Qurbani** | The sacrifice of an animal during **Eid-ul-Adha**. Cow sales peak in this season |
-| **AI (Artificial Insemination)** | Breeding a cow using **semen (a straw)** instead of a bull |
-| **Sire / Dam** | The **father** / the **mother** of an animal |
-| **Voucher** | A record of **one money transaction** (received or paid) |
-| **Ledger** | The record of all entries of an **account** |
-| **Ledger Summary** | The opening, debit, credit, and closing balance of every account |
-| **Receivable / Payable** | Money **to be received** from customers / **to be paid** to suppliers |
-| **Opening / Closing balance** | The balance at the **start** / **end** of the period |
 
 ---
 
