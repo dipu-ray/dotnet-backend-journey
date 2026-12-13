@@ -203,7 +203,7 @@ dotnet-backend-journey/
 </details>
 
 <details>
-<summary><b>Week 09</b> — Developed Applications</summary>
+<summary><b>Week 09</b> — Developed Applications & SaaS</summary>
 
 <br>
 
