@@ -1,13 +1,12 @@
 # Farm Management System: Dashboard, Invoices, and Reports Work Report
 
-**Date:** 14 December 2026
+**Date:** 14 December 2026  
 **System:** Farm Management System
 
-> **Note:** I do not have the screens or data of the system, so this report explains **what each feature is for**, the **typical fields, formulas, and rules**, and how the reports **fit together**. It has **fill-in spaces** (`[ ... ]` ) for what was actually done and found. All numbers and dates are **illustrative**, and continue the example of the previous day's report.
+> **Note:** I do not have the screens or data of the system, so this report explains **what each feature is for**, the **typical fields, formulas, and rules**, and how the reports **fit together**.
 
 ## Table of Contents
 - [1. Overview](#1-overview)
-- [2. Work Done Today](#2-work-done-today)
 - [3. Dashboard or Home](#3-dashboard-or-home)
 - [4. Invoices](#4-invoices)
 - [5. Report Module](#5-report-module)
@@ -20,41 +19,15 @@
 
 ## 1. Overview
 
-Today's work covered the **alerts on the dashboard**, the **milk invoices**, and the **financial reports** of the Farm Management System.
-
 | # | Module | Features |
 |---|--------|----------|
 | 1 | **Dashboard or Home** | **Vaccination Due**, **Pregnancy / Delivery** |
 | 2 | **Invoices** | **Milk production sell or invoice** |
 | 3 | **Report Module** | **Cow Sales Report**, **Profit Report**, **Ledger Summary**, **Transaction**, **Cash Flow**, **Balance Sheet** |
 
-```
-Animal records (vaccines, breeding)  ->  Dashboard alerts
-Milk production                      ->  Milk invoice  ->  Accounts (cash or receivable, income)
-Sales, purchases, vouchers           ->  Ledger  ->  Reports (profit, cash flow, balance sheet)
-```
-
----
-
-## 2. Work Done Today
-
-| # | Module | Feature | What was done | Status |
-|---|--------|---------|---------------|--------|
-| 1 | Dashboard | **Vaccination Due** | [ ] | [Done / Issue] |
-| 2 | Dashboard | **Pregnancy / Delivery** | [ ] | [ ] |
-| 3 | Invoices | **Milk production sell or invoice** | [ ] | [ ] |
-| 4 | Reports | **Cow Sales Report** | [ ] | [ ] |
-| 5 | Reports | **Profit Report** | [ ] | [ ] |
-| 6 | Reports | **Ledger Summary** | [ ] | [ ] |
-| 7 | Reports | **Transaction** | [ ] | [ ] |
-| 8 | Reports | **Cash Flow** | [ ] | [ ] |
-| 9 | Reports | **Balance Sheet** | [ ] | [ ] |
-
 ---
 
 ## 3. Dashboard or Home
-
-The dashboard gives the farm manager the **things that need attention today**, so that **no vaccination or delivery is missed**.
 
 ### 3.1 Vaccination Due
 
@@ -66,15 +39,6 @@ The dashboard gives the farm manager the **things that need attention today**, s
 | **Statuses** | **Overdue** (the due date has passed), **Due today**, **Upcoming** (within the next 7 or 30 days) |
 | **Display** | A **count** on the dashboard, and a **list** sorted by the **most urgent first**, with a link to the animal |
 | **After vaccination** | Recording the new vaccination date **moves the next due date forward**, and the animal **leaves the due list** |
-| What I checked | [ ] |
-
-**Example (Illustrative, today is 14 December 2026; vaccine names are examples)**
-
-| Animal | Vaccine | Last given | Interval | Next due | Status |
-|--------|---------|------------|----------|----------|--------|
-| C-102 | FMD | 10 Jun 2026 | 6 months | 10 Dec 2026 | **Overdue** (4 days) |
-| C-103 | FMD | 14 Jun 2026 | 6 months | 14 Dec 2026 | **Due today** |
-| C-104 | Anthrax | 5 Jan 2026 | 12 months | 5 Jan 2027 | **Upcoming** (22 days) |
 
 ### 3.2 Pregnancy / Delivery
 
@@ -87,17 +51,6 @@ The dashboard gives the farm manager the **things that need attention today**, s
 | **Display** | A **count** and a **list** on the dashboard, with the **days remaining** |
 | **After delivery** | Record the **delivery date** and the **calf** (tag, sex, weight). A **new animal record** can be created for the calf |
 | **Link** | The breeding date comes from the **AI and Semen Info** records |
-| What I checked | [ ] |
-
-**Example (Illustrative, today is 14 December 2026)**
-
-| Animal | Breeding date | Expected delivery (+283 days) | Status |
-|--------|---------------|-------------------------------|--------|
-| C-105 | 10 Mar 2026 | **18 Dec 2026** | **Delivery soon** (4 days) |
-| C-106 | 20 Feb 2026 | **30 Nov 2026** | **Overdue** (14 days): check the animal |
-| C-107 | 15 May 2026 | 22 Feb 2027 | Pregnant (not yet due) |
-
-> The dashboard alerts depend on the **dates entered** in the animal records. Missing or wrong dates give **missing or wrong alerts**.
 
 ---
 
