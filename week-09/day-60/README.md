@@ -42,20 +42,20 @@ Animals  ->  Production  ->  Cow & Qurbani (sales)  ->  Account (vouchers)  ->  
 
 ## 2. Work Done Today
 
-| # | Module | Page / feature | What was done | Status |
-|---|--------|----------------|---------------|--------|
-| 1 | Animals | **Animal Setup** | [ ] | [Done / Issue] |
-| 2 | Animals | **Animal Details** | [ ] | [ ] |
-| 3 | Animals | **Feed Records** | [ ] | [ ] |
-| 4 | Animals | **Animal Report** | [ ] | [ ] |
-| 5 | Animals | **Semen Info** | [ ] | [ ] |
-| 6 | Production | **Farm Production** | [ ] | [ ] |
-| 7 | Purchase | **Item Purchase** | [ ] | [ ] |
-| 8 | Cow & Qurbani | **Cow Sale** | [ ] | [ ] |
-| 9 | Cow & Qurbani | **Sale List** | [ ] | [ ] |
-| 10 | Account | **Received Voucher** | [ ] | [ ] |
-| 11 | Account | **Expense Voucher** | [ ] | [ ] |
-| 12 | Report Module | **Ledger Summary** | [ ] | [ ] |
+| # | Module | Page / feature |
+|---|--------|----------------|
+| 1 | Animals | **Animal Setup** |
+| 2 | Animals | **Animal Details** |
+| 3 | Animals | **Feed Records** |
+| 4 | Animals | **Animal Report** |
+| 5 | Animals | **Semen Info** |
+| 6 | Production | **Farm Production** |
+| 7 | Purchase | **Item Purchase** |
+| 8 | Cow & Qurbani | **Cow Sale** |
+| 9 | Cow & Qurbani | **Sale List** |
+| 10 | Account | **Received Voucher** |
+| 11 | Account | **Expense Voucher** |
+| 12 | Report Module | **Ledger Summary** |
 
 ---
 
@@ -70,7 +70,6 @@ The Animals module keeps the **master data**, the **profile of every animal**, t
 | **Purpose** | Define the **basic lists** that the rest of the module uses |
 | **Typical setup data** | **Animal types** (cow, goat, sheep, ...), **breeds**, **categories or groups** (calf, heifer, milking cow, bull), **sheds or pens**, and **status values** (active, sold, dead) |
 | **Why it matters** | The **Animal Details** form uses these lists in its dropdowns, so they must exist first |
-| What I set up | [ ] |
 
 ### 3.2 Animal Details
 
@@ -80,7 +79,6 @@ The Animals module keeps the **master data**, the **profile of every animal**, t
 | **Typical fields** | **Tag or ID number**, type, **breed**, **gender**, **date of birth or age**, **weight**, color, **source** (born on the farm or purchased), purchase date and price, **shed or group**, **status**, and a photo |
 | **Optional** | Parents (**sire and dam**), vaccination and health history |
 | **Rules** | The **tag or ID must be unique**. The **status** changes when the animal is sold or dies |
-| What I entered | [Number of animals, examples] |
 
 ### 3.3 Feed Records
 
@@ -90,7 +88,6 @@ The Animals module keeps the **master data**, the **profile of every animal**, t
 | **Typical fields** | **Date**, animal or group, **feed type**, **quantity and unit**, **cost**, feeding time, remarks |
 | **Link to purchase** | The feed comes from the **purchased items** (stock), so using feed **reduces the stock** |
 | **Use** | Find the **feed cost per animal or group**, which is the main cost of the farm |
-| What I entered | [ ] |
 
 ### 3.4 Animal Report
 
@@ -100,7 +97,6 @@ The Animals module keeps the **master data**, the **profile of every animal**, t
 | **Typical reports** | Animals by **type, breed, group, or status**, **age and weight** lists, **feed summary**, and **sold or active** counts |
 | **Filters** | Type, status, shed, date range |
 | **Output** | On screen, **print**, and **export** |
-| What I checked | [The report matches the data entered: yes / no] |
 
 ### 3.5 Semen Info
 
@@ -110,7 +106,6 @@ The Animals module keeps the **master data**, the **profile of every animal**, t
 | **Typical fields** | **Bull or sire name and ID**, breed, **semen batch or straw code**, **source or supplier**, **number of doses** (stock), **purchase date and cost** |
 | **Usage** | Which **cow** was inseminated, **date**, **technician**, and the **result** (pregnancy check) |
 | **Rule** | Using a dose **reduces the semen stock** |
-| What I entered | [ ] |
 
 ---
 
@@ -125,7 +120,6 @@ The Animals module keeps the **master data**, the **profile of every animal**, t
 | **Typical fields** | **Date**, product, **animal or group** (where it applies), **quantity and unit**, session (morning or evening), quality notes, remarks |
 | **Use** | Daily and monthly **production totals**, and the comparison of **production against feed cost** |
 | **Link** | The production **adds to the stock** of the product, which is then **sold** or used |
-| What I entered | [ ] |
 
 ---
 
@@ -140,7 +134,6 @@ The Animals module keeps the **master data**, the **profile of every animal**, t
 | **Typical fields** | **Supplier**, **date**, **items**, **quantity**, **unit price**, **total**, **paid amount**, and **due** |
 | **Calculation** | `Quantity × Unit Price = Line Total`, and `Due = Total - Paid` |
 | **Effects** | The **item stock increases**, and the **supplier payable** increases by the due amount |
-| What I entered | [ ] |
 
 **Example (Illustrative):** 20 bags of feed at 1,500 = **30,000**. Paid 20,000, so the **due is 10,000**, and the feed stock increases by 20 bags.
 
@@ -159,7 +152,6 @@ The **Qurbani** season (Eid-ul-Adha) is the busiest time for animal sales. This 
 | **Calculation** | `Due = Sale Price - Paid Amount` |
 | **Effects** | The animal's **status** becomes **Sold** (or **Booked**), and the **income** is recorded in the accounts |
 | **Rules** | A **sold animal cannot be sold again**. Payments **cannot exceed** the price |
-| What I entered | [ ] |
 
 ### 6.2 Sale List
 
@@ -170,7 +162,6 @@ The **Qurbani** season (Eid-ul-Adha) is the busiest time for animal sales. This 
 | **Filters** | Date range, customer, **status** (booked, delivered), paid or due |
 | **Totals** | **Total sales**, **total received**, and **total due** |
 | **Use** | Follow up the **dues** and the **deliveries**, and print the sale |
-| What I checked | [ ] |
 
 ---
 
@@ -185,7 +176,6 @@ The **vouchers** are the **records of money**: money coming in (**Received Vouch
 | **Purpose** | Record **money received** (for example, payment for a cow sale) |
 | **Typical fields** | **Voucher number**, **date**, **received from**, **account or head** (cow sales, other income, or a customer receivable), **amount**, **payment method** (cash, bank, mobile banking), reference, narration |
 | **Accounting effect** | **Debit** Cash or Bank, **Credit** the income or the customer receivable |
-| What I entered | [ ] |
 
 ### 7.2 Expense Voucher
 
@@ -194,7 +184,6 @@ The **vouchers** are the **records of money**: money coming in (**Received Vouch
 | **Purpose** | Record **money paid out** (feed, medicine, salary, electricity, transport, and so on) |
 | **Typical fields** | **Voucher number**, **date**, **paid to**, **expense head**, **amount**, **payment method**, reference, narration |
 | **Accounting effect** | **Debit** the expense (or the supplier payable), **Credit** Cash or Bank |
-| What I entered | [ ] |
 
 | | Received Voucher | Expense Voucher |
 |---|------------------|-----------------|
@@ -218,7 +207,6 @@ The **vouchers** are the **records of money**: money coming in (**Received Vouch
 | **Filters** | Date range, account group |
 | **Check** | **Total debit equals total credit**, so the books are balanced |
 | **Use** | See the **cash position**, **payables**, **receivables**, income, and expenses at a glance |
-| What I checked | [ ] |
 
 ```
 Closing Balance  =  Opening Balance  +  Debit  -  Credit       (for a debit-type account such as Cash)
