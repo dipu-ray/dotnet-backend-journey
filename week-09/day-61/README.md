@@ -7,12 +7,9 @@
 
 ## Table of Contents
 - [1. Overview](#1-overview)
-- [3. Dashboard or Home](#3-dashboard-or-home)
-- [4. Invoices](#4-invoices)
-- [5. Report Module](#5-report-module)
-- [6. Verification Checklist](#6-verification-checklist)
-- [7. Observations, Issues, and Next Steps](#7-observations-issues-and-next-steps)
-- [Glossary](#glossary)
+- [2. Dashboard or Home](#2-dashboard-or-home)
+- [3. Invoices](#3-invoices)
+- [4. Report Module](#4-report-module)
 - [Summary](#summary)
 
 ---
@@ -27,9 +24,9 @@
 
 ---
 
-## 3. Dashboard or Home
+## 2. Dashboard or Home
 
-### 3.1 Vaccination Due
+### 2.1 Vaccination Due
 
 | Item | Details |
 |------|---------|
@@ -40,7 +37,7 @@
 | **Display** | A **count** on the dashboard, and a **list** sorted by the **most urgent first**, with a link to the animal |
 | **After vaccination** | Recording the new vaccination date **moves the next due date forward**, and the animal **leaves the due list** |
 
-### 3.2 Pregnancy / Delivery
+### 2.2 Pregnancy / Delivery
 
 | Item | Details |
 |------|---------|
@@ -54,9 +51,9 @@
 
 ---
 
-## 4. Invoices
+## 3. Invoices
 
-### 4.1 Milk Production Sell or Invoice
+### 3.1 Milk Production Sell or Invoice
 
 | Item | Details |
 |------|---------|
@@ -67,34 +64,10 @@
 | **Stock check** | `Available Milk = Produced - Already Sold (- Used)`. **A sale cannot be more than the available milk** |
 | **Accounting effect** | **Debit** Cash (if paid) or the Customer Receivable (if due), **Credit** Milk Sales Income |
 | **Output** | View and **print** the invoice |
-| What I tested | [ ] |
-
-**Example (Illustrative)**
-
-| Invoice | Customer | Litres | Rate | Amount | Paid | Due |
-|---------|----------|-------:|-----:|-------:|-----:|----:|
-| INV-M-001 | Customer A | 100 | 60 | 6,000 | 6,000 | 0 |
-| INV-M-002 | Customer B | 50 | 60 | 3,000 | 0 | 3,000 |
-
-| Step | Event | Milk available |
-|------|-------|---------------:|
-| 1 | Production of the day | 150 L |
-| 2 | INV-M-001 sells 100 L | 50 L |
-| 3 | INV-M-002 sells 50 L | 0 L |
-| 4 | A sale of 10 L more | **Rejected** (nothing available) |
-
-**Accounting entries (Illustrative)**
-
-| Invoice | Debit | Credit | Amount |
-|---------|-------|--------|-------:|
-| INV-M-001 | Cash | Milk Sales Income | 6,000 |
-| INV-M-002 | Customer Receivable | Milk Sales Income | 3,000 |
-
-The due amount of **INV-M-002** stays as a **receivable** until the customer pays (a **Received Voucher**).
 
 ---
 
-## 5. Report Module
+## 4. Report Module
 
 The reports show the **financial picture of the farm**. They all come from the **same records** (sales, purchases, vouchers, and invoices), so they **must agree with each other**.
 
@@ -115,7 +88,7 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | 7 | 14 Dec | Milk invoice INV-M-001 (paid) | Cash | Milk Sales Income | 6,000 |
 | 8 | 14 Dec | Milk invoice INV-M-002 (due) | Customer Receivable | Milk Sales Income | 3,000 |
 
-### 5.1 Cow Sales Report
+### 4.1 Cow Sales Report
 
 | Item | Details |
 |------|---------|
@@ -124,14 +97,13 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | **Filters** | Date range, customer, **paid or due** |
 | **Totals** | **Number of cows sold**, **total sales**, **total received**, **total due** |
 | **Use** | See the **Qurbani season** result and follow up the **dues** |
-| What I checked | [ ] |
 
 | Sale | Date | Customer | Animal | Price | Received | Due |
 |------|------|----------|--------|------:|---------:|----:|
 | [Sale no.] | 13 Dec 2026 | [Customer] | C-101 | 150,000 | 150,000 | 0 |
 | **Total** | | | **1 cow** | **150,000** | **150,000** | **0** |
 
-### 5.2 Profit Report
+### 4.2 Profit Report
 
 | Item | Details |
 |------|---------|
@@ -139,7 +111,6 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | **Formula** | `Profit = Total Income - Total Expenses` |
 | **Contents** | **Income by head** (cow sales, milk sales, other) and **expenses by head** (feed, medicine, salary, and so on) |
 | **Filters** | Date range |
-| What I checked | [ ] |
 
 | Head | Amount |
 |------|-------:|
@@ -153,13 +124,12 @@ This example **continues the previous day** (the numbers of 13 December) and add
 
 > This **simple profit** does **not** include the **cost of the animal** that was sold, or the rearing cost over the years. A **more accurate profit** subtracts those too. The report's **definition of profit** should be confirmed.
 
-### 5.3 Ledger Summary
+### 4.3 Ledger Summary
 
 | Item | Details |
 |------|---------|
 | **Purpose** | The **opening, debit, credit, and closing** balance of **every account** |
 | **Check** | **Total debit equals total credit** |
-| What I checked | [ ] |
 
 | Account | Opening | Debit | Credit | Closing |
 |---------|--------:|------:|-------:|--------:|
@@ -174,7 +144,7 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | Owner's Capital | 200,000 Cr | 0 | 0 | **200,000 Cr** |
 | **Total of the period** | | **371,500** | **371,500** | Balanced |
 
-### 5.4 Transaction
+### 4.4 Transaction
 
 | Item | Details |
 |------|---------|
@@ -182,7 +152,6 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | **Typical columns** | **Date, voucher or invoice number, type, account (or head), description, debit, credit** |
 | **Filters** | Date range, **type** (received, expense, sale, purchase, invoice), account |
 | **Use** | **Trace any figure** of the other reports **back to its transactions** (drill-down) |
-| What I checked | [ ] |
 
 | # | Date | Type | Description | Debit | Credit | Amount |
 |---|------|------|-------------|-------|--------|-------:|
@@ -195,14 +164,13 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | 7 | 14 Dec | Milk invoice | INV-M-001 | Cash | Milk Sales Income | 6,000 |
 | 8 | 14 Dec | Milk invoice | INV-M-002 | Customer Receivable | Milk Sales Income | 3,000 |
 
-### 5.5 Cash Flow
+### 4.5 Cash Flow
 
 | Item | Details |
 |------|---------|
 | **Purpose** | Show the **cash that came in and went out** in a period, and the **change in cash** |
 | **Formula** | `Closing Cash = Opening Cash + Cash In - Cash Out` |
 | **Difference from profit** | Profit counts **income and expenses when they happen**. Cash flow counts **only real cash** movements |
-| What I checked | [ ] |
 
 | Item | Amount |
 |------|-------:|
@@ -226,7 +194,7 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | Add: **supplier payable** not yet paid | +10,000 |
 | **Net cash flow** | **131,000** |
 
-### 5.6 Balance Sheet
+### 4.6 Balance Sheet
 
 | Item | Details |
 |------|---------|
@@ -245,100 +213,6 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | | | Owner's Capital | 200,000 |
 | | | Profit of the period | 146,500 |
 | **Total assets** | **356,500** | **Total liabilities and equity** | **356,500** |
-
-> A real farm balance sheet also lists the **animals (livestock)**, **equipment**, and **land**. The example is **simplified**.
-
-### 5.7 How the reports agree with each other
-
-| Check | Example |
-|-------|---------|
-| The **ledger** debit total equals the credit total | `371,500 = 371,500` |
-| **Cow sales** in the Cow Sales Report equal the **Cow Sales Income** in the ledger and the profit report | `150,000` everywhere |
-| **Milk invoices** equal the **Milk Sales Income** | `6,000 + 3,000 = 9,000` |
-| **Profit** in the profit report equals the **profit in the balance sheet** | `146,500` |
-| **Closing cash** in the cash flow equals **Cash** in the ledger and in the balance sheet | `331,000` |
-| **Assets** equal **liabilities plus equity** | `356,500 = 356,500` |
-
-```
-Transactions  ->  Ledger Summary  ->  Profit Report
-                        │                  │
-                        ├──> Cash Flow     └──> Balance Sheet (equity)
-                        └──> Balance Sheet (assets and liabilities)
-```
-
----
-
-## 6. Verification Checklist
-
-| Check | Result |
-|-------|--------|
-| **Vaccination Due:** the next due date = last date + interval | [ ] |
-| **Vaccination Due:** **overdue**, **due today**, and **upcoming** animals are shown correctly | [ ] |
-| **Vaccination Due:** after a new vaccination, the animal **leaves the list** | [ ] |
-| **Pregnancy / Delivery:** the expected date = breeding date + gestation | [ ] |
-| **Pregnancy / Delivery:** **delivery soon** and **overdue** are shown correctly | [ ] |
-| **Pregnancy / Delivery:** recording the delivery **updates the status** (and the calf is recorded) | [ ] |
-| **Milk invoice:** amount = litres × rate, due = amount − paid | [ ] |
-| **Milk invoice:** a sale **above the available milk** is rejected | [ ] |
-| **Milk invoice:** the **cash or receivable** and the **income** appear in the ledger | [ ] |
-| **Cow Sales Report** totals match the **Sale List** | [ ] |
-| **Profit Report:** profit = income − expenses | [ ] |
-| **Ledger Summary:** total debit = total credit | [ ] |
-| **Transaction** list matches the vouchers, sales, and invoices | [ ] |
-| **Cash Flow:** closing cash = opening cash + in − out | [ ] |
-| **Balance Sheet:** assets = liabilities + equity | [ ] |
-| The **reports agree with each other** (see section 5.7) | [ ] |
-| **Date range filters** work in every report | [ ] |
-
----
-
-## 7. Observations, Issues, and Next Steps
-
-### Observations
-
-| Area | What I noticed |
-|------|----------------|
-| Dashboard alerts | [ ] |
-| Milk invoices | [ ] |
-| Reports and their agreement | [ ] |
-| Good features | [ ] |
-| Missing features | [ ] |
-
-### Issues found
-
-| # | Module / page | Issue | Severity | Status |
-|---|---------------|-------|----------|--------|
-| 1 | [ ] | [ ] | [ ] | [ ] |
-
-### Questions to ask
-
-- [ ] How is the **profit** defined in the Profit Report (is the **cost of the animal** included)?
-- [ ] Is the **gestation period** and the **vaccination interval** configurable?
-- [ ] Does the **milk invoice** reduce the **milk stock** automatically?
-- [ ] Does the **Balance Sheet** include the **animals** (livestock) and the **equipment**?
-- [ ] [Your question]
-
-### Next steps
-
-- [ ] Test the reports with **more data** and with **different date ranges**
-- [ ] Check that **every report agrees** with the ledger
-- [ ] Test the **dashboard alerts** with animals in each status
-- [ ] Test the **remaining modules** of the system
-
----
-
-## Glossary
-
-| Term | Meaning |
-|------|---------|
-| **Vaccination due** | A vaccination that is **due soon or overdue** for an animal |
-| **Gestation period** | The **length of the pregnancy** (about 283 days for a cow) |
-| **Calving / Delivery** | The **birth of a calf** |
-| **Cash Flow** | The **real cash** that came in and went out |
-| **Profit** | **Income minus expenses** of a period |
-| **Balance Sheet** | What the business **owns (assets)**, **owes (liabilities)**, and the **owner's share (equity)** on one date |
-| **Ledger Summary** | The opening, debit, credit, and closing balance of every account |
-| **Receivable / Payable** | Money **to be received** / **to be paid** |
 
 ---
 
