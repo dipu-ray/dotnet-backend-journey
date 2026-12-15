@@ -1,9 +1,9 @@
 # Farm Management System: Purchase, Delivery, Cow & Qurbani, and Accounts Work Report
 
-**Date:** 15 December 2026
+**Date:** 15 December 2026  
 **System:** Farm Management System
 
-> **Note:** I do not have the screens or data of the system, so this report explains **what each area is for**, the **typical fields, formulas, and rules**, and how the areas **connect**. It has **fill-in spaces** (`[ ... ]`) for what was actually done and found. All numbers are **illustrative**, and continue the example of the previous two reports (closing position of 14 December).
+> **Note:** I do not have the screens or data of the system, so this report explains **what each area is for**, the **typical fields, formulas, and rules**, and how the areas **connect**.
 
 ## Table of Contents
 - [1. Overview](#1-overview)
