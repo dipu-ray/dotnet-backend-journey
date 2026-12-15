@@ -69,8 +69,6 @@
 
 ## 4. Report Module
 
-The reports show the **financial picture of the farm**. They all come from the **same records** (sales, purchases, vouchers, and invoices), so they **must agree with each other**.
-
 ### The data used for the report examples (Illustrative)
 
 This example **continues the previous day** (the numbers of 13 December) and adds the **milk invoices** of today.
@@ -98,11 +96,6 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | **Totals** | **Number of cows sold**, **total sales**, **total received**, **total due** |
 | **Use** | See the **Qurbani season** result and follow up the **dues** |
 
-| Sale | Date | Customer | Animal | Price | Received | Due |
-|------|------|----------|--------|------:|---------:|----:|
-| [Sale no.] | 13 Dec 2026 | [Customer] | C-101 | 150,000 | 150,000 | 0 |
-| **Total** | | | **1 cow** | **150,000** | **150,000** | **0** |
-
 ### 4.2 Profit Report
 
 | Item | Details |
@@ -121,8 +114,6 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | Medicine Expense | 5,000 |
 | **Total expenses** | **12,500** |
 | **Net profit** | **146,500** |
-
-> This **simple profit** does **not** include the **cost of the animal** that was sold, or the rearing cost over the years. A **more accurate profit** subtracts those too. The report's **definition of profit** should be confirmed.
 
 ### 4.3 Ledger Summary
 
@@ -184,16 +175,6 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | **Net cash flow** | **131,000** |
 | **Closing cash** | **331,000** |
 
-**Why the profit (146,500) is different from the net cash flow (131,000)**
-
-| Item | Amount |
-|------|-------:|
-| Net profit | 146,500 |
-| Less: **milk still due** from the customer (not yet cash) | −3,000 |
-| Less: **feed stock** bought but not yet used | −22,500 |
-| Add: **supplier payable** not yet paid | +10,000 |
-| **Net cash flow** | **131,000** |
-
 ### 4.6 Balance Sheet
 
 | Item | Details |
@@ -201,18 +182,6 @@ This example **continues the previous day** (the numbers of 13 December) and add
 | **Purpose** | What the farm **owns, owes, and is worth** on **one date** |
 | **Formula** | `Assets = Liabilities + Equity` |
 | **Parts** | **Assets** (cash, receivables, stock, animals, equipment), **Liabilities** (payables, loans), **Equity** (owner's capital plus profit) |
-| What I checked | [ ] |
-
-**Balance Sheet as at 14 December 2026 (Illustrative)**
-
-| Assets | Amount | Liabilities and Equity | Amount |
-|--------|-------:|------------------------|-------:|
-| Cash | 331,000 | **Liabilities** | |
-| Customer Receivable | 3,000 | Supplier Payable | 10,000 |
-| Feed Stock | 22,500 | **Equity** | |
-| | | Owner's Capital | 200,000 |
-| | | Profit of the period | 146,500 |
-| **Total assets** | **356,500** | **Total liabilities and equity** | **356,500** |
 
 ---
 
