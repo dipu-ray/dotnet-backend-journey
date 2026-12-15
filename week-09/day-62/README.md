@@ -109,19 +109,6 @@ Today's work covered four areas of the **Farm Management System**.
 
 ## 5. Account & Voucher
 
-A **voucher** is the **record of one money transaction**. The two vouchers of today are the **Received Voucher** (money in) and the **Expense Voucher** (money out).
-
-### Voucher rules
-
-| Rule | Details |
-|------|---------|
-| **Unique number** | Every voucher has a **unique number** (for example `RV-...` for received and `EV-...` for expense) |
-| **Date, head, amount** | A clear **date**, **account or head**, and **amount** |
-| **Method** | **Cash, bank, or mobile banking** |
-| **Narration** | A short **explanation** of the transaction |
-| **Linked** | A voucher can be **linked to a sale, an invoice, or a purchase** (the due reduces when it is paid) |
-| **Corrections** | A mistake is fixed with a **correction or reversal entry**, **not** by silently deleting |
-
 ### Received Voucher
 
 | Item | Details |
