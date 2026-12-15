@@ -214,6 +214,7 @@ dotnet-backend-journey/
 | 59  | Sales Management Software - Purchase Module	 | [Day-59](week-09/day-59) |
 | 60  | Farm Management System: Work Report	         | [Day-60](week-09/day-60) |
 | 61  | Farm Management System: Work Report	         | [Day-61](week-09/day-61) |
+| 62  | Farm Management System: Work Report	         | [Day-62](week-09/day-62) |
 
 </details>
 
