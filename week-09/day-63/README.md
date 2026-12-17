@@ -15,8 +15,6 @@ Today's work:
   - [1. Debit and Credit](#1-debit-and-credit)
   - [2. Journal Voucher and Contra Voucher](#2-journal-voucher-and-contra-voucher)
   - [3. Trial Balance](#3-trial-balance)
-  - [4. From the Trial Balance to the Reports](#4-from-the-trial-balance-to-the-reports)
-  - [5. Verification Checklist](#5-verification-checklist)
 - [Part 2: Sales Management System: Pagination](#part-2-sales-management-system-pagination)
   - [1. Why Pagination](#1-why-pagination)
   - [2. API Design](#2-api-design)
@@ -24,9 +22,6 @@ Today's work:
   - [4. Frontend Integration](#4-frontend-integration)
   - [5. Compatibility with the Dashboard](#5-compatibility-with-the-dashboard)
   - [6. Testing](#6-testing)
-  - [7. Verification Checklist](#7-verification-checklist)
-- [Observations, Issues, and Next Steps](#observations-issues-and-next-steps)
-- [Glossary](#glossary)
 - [Summary](#summary)
 
 ---
@@ -75,79 +70,6 @@ A **voucher** records **one transaction**. Four types are used in the accounts.
 | **Journal Voucher** | **No cash or bank** movement | **Adjustments, corrections, and non-cash transactions** |
 | **Contra Voucher** | **Between cash and bank** | Moving money between the farm's **own cash and bank accounts** |
 
-### 2.1 Journal Voucher
-
-| Item | Details |
-|------|---------|
-| **Purpose** | Record transactions that **do not move cash or bank money** |
-| **Typical uses** | **Adjusting entries** (accrued expenses, prepaid items, depreciation), **corrections and reclassification** of a wrong entry, **opening balances**, **transfers between accounts** (for example from stock to expense), and **write-offs** |
-| **Typical fields** | **Voucher number**, **date**, **lines** (account, debit, credit), **narration**, optional attachment or approval |
-| **Rules** | The **total debit must equal the total credit**. A journal can have **more than two lines**. It normally does **not** use the **cash or bank** account (those use the other vouchers) |
-| What I did | [ ] |
-
-**Example 1: correct a wrong entry (reclassification)**
-
-A **vaccine purchase of 2,000** was recorded under **Feed Expense** by mistake. The **journal voucher** moves it to **Medicine Expense**. The wrong entry is **not deleted**.
-
-| Account | Debit | Credit |
-|---------|------:|-------:|
-| Medicine Expense | 2,000 | |
-| Feed Expense | | 2,000 |
-
-**Example 2: an expense not yet paid (accrual)**
-
-The **December electricity bill of 3,500** belongs to this month, but is **not paid yet**.
-
-| Account | Debit | Credit |
-|---------|------:|-------:|
-| Utilities Expense | 3,500 | |
-| Accrued Expenses (liability) | | 3,500 |
-
-When the bill is **paid later**, an **Expense Voucher** debits **Accrued Expenses** and credits **Cash** (the expense is **not recorded again**).
-
-### 2.2 Contra Voucher
-
-| Item | Details |
-|------|---------|
-| **Purpose** | Record **money moving between cash and bank** (or between two bank accounts) |
-| **Typical uses** | **Cash deposited** into the bank, **cash withdrawn** from the bank, **bank-to-bank transfer** |
-| **Typical fields** | **Voucher number**, **date**, **from account**, **to account**, **amount**, narration, reference (slip or cheque number) |
-| **Rules** | **Both accounts must be cash or bank accounts**. There is **no income or expense**. The **total money of the farm does not change** |
-| What I did | [ ] |
-
-**Example 1: deposit cash into the bank**
-
-| Account | Debit | Credit |
-|---------|------:|-------:|
-| Bank | 100,000 | |
-| Cash | | 100,000 |
-
-**Example 2: withdraw cash from the bank**
-
-| Account | Debit | Credit |
-|---------|------:|-------:|
-| Cash | 20,000 | |
-| Bank | | 20,000 |
-
-| | Cash | Bank | Total money |
-|---|-----:|-----:|------------:|
-| Before | 449,000 | 0 | 449,000 |
-| After the deposit (100,000) | 349,000 | 100,000 | 449,000 |
-| After the withdrawal (20,000) | **369,000** | **80,000** | **449,000** |
-
-The **total stays 449,000**: only the **place** of the money changed.
-
-### Choosing the right voucher
-
-| Transaction | Voucher |
-|-------------|---------|
-| A client pays for a cow in cash | **Received Voucher** |
-| Wages are paid in cash | **Expense Voucher** |
-| 100,000 is deposited into the bank | **Contra Voucher** |
-| A wrong account was used in an earlier entry | **Journal Voucher** |
-| An electricity bill is **owed** but not yet paid | **Journal Voucher** |
-| Equipment **depreciation** | **Journal Voucher** |
-
 ---
 
 ## 3. Trial Balance
@@ -167,7 +89,6 @@ Total of the Debit balances  =  Total of the Credit balances
 | **Date** | A **date or period** (the balance **as at** that date) |
 | **Debit balances** | Assets and expenses |
 | **Credit balances** | Liabilities, equity, and income |
-| What I checked | [ ] |
 
 ### How it is prepared
 
@@ -177,125 +98,6 @@ Total of the Debit balances  =  Total of the Credit balances
 3. Add each column
 4. Compare the two totals
 ```
-
-### Example: Trial Balance as at 17 December 2026 (Illustrative)
-
-The balances of **15 December** are changed by today's **two contra vouchers** and **two journal vouchers**.
-
-| Account | Debit | Credit |
-|---------|------:|-------:|
-| Cash | 369,000 | |
-| Bank | 80,000 | |
-| Customer Receivable | 51,700 | |
-| Feed Stock | 30,000 | |
-| Feed Expense | 11,500 | |
-| Medicine Expense | 7,000 | |
-| Stock Loss | 1,500 | |
-| Wages Expense | 8,000 | |
-| Utilities Expense | 3,500 | |
-| Milk Sales Return | 300 | |
-| Supplier Payable | | 20,000 |
-| Customer Advances | | 60,000 |
-| Accrued Expenses | | 3,500 |
-| Cow Sales Income | | 270,000 |
-| Milk Sales Income | | 9,000 |
-| Owner's Capital | | 200,000 |
-| **Total** | **562,500** | **562,500** |
-
-**The two totals are equal (562,500)**, so the trial balance **agrees**.
-
-### What changed from 15 December
-
-| Voucher | Effect |
-|---------|--------|
-| Contra: deposit 100,000 | Cash −100,000, Bank +100,000 |
-| Contra: withdraw 20,000 | Cash +20,000, Bank −20,000 |
-| Journal: reclassify 2,000 | Feed Expense −2,000, Medicine Expense +2,000 |
-| Journal: accrue 3,500 | Utilities Expense +3,500, Accrued Expenses +3,500 |
-
-The **contra vouchers** change only **Cash and Bank**. The **reclassification** changes **two expense accounts** and does **not change the totals**. The **accrual** raises **both sides** by 3,500, so the trial balance still balances (**559,000 + 3,500 = 562,500**).
-
-### What the trial balance can and cannot find
-
-| Error | Does the trial balance show it? |
-|-------|---------------------------------|
-| An entry posted **on one side only** | **Yes** (the totals differ) |
-| A **different amount** on the debit and the credit side | **Yes** |
-| An **addition mistake** in a ledger | **Yes** |
-| A **balance copied wrongly** into the trial balance | **Yes** |
-| A transaction **left out completely** (both sides) | **No** |
-| The **wrong account** used (for example Feed Expense instead of Medicine Expense) | **No** |
-| The **same wrong amount on both sides** | **No** |
-| **Debit and credit swapped** on both lines | **No** |
-| Two errors that **cancel each other** | **No** |
-
-> A balanced trial balance does **not prove that the books are correct**. It proves that **the debits equal the credits**.
-
-### If the trial balance does not agree
-
-| Step | Check |
-|------|-------|
-| 1 | Add the columns again |
-| 2 | Find the **difference** (if it is **divisible by 9**, two digits may be swapped, for example 54 written as 45) |
-| 3 | Check whether the **difference is the amount of one entry** (one side missing) |
-| 4 | Check that **every account balance** was carried correctly |
-| 5 | Check the **vouchers** of the period, one by one |
-
----
-
-## 4. From the Trial Balance to the Reports
-
-The trial balance is the **starting point** of the final reports.
-
-**Profit Report (simple)**
-
-| Item | Amount |
-|------|-------:|
-| Cow Sales Income | 270,000 |
-| Milk Sales Income | 9,000 |
-| Less: Milk Sales Return | −300 |
-| **Net income** | **278,700** |
-| Feed Expense | 11,500 |
-| Medicine Expense | 7,000 |
-| Stock Loss | 1,500 |
-| Wages Expense | 8,000 |
-| Utilities Expense | 3,500 |
-| **Total expenses** | **31,500** |
-| **Net profit** | **247,200** |
-
-**Balance Sheet as at 17 December 2026**
-
-| Assets | Amount | Liabilities and Equity | Amount |
-|--------|-------:|------------------------|-------:|
-| Cash | 369,000 | Supplier Payable | 20,000 |
-| Bank | 80,000 | Customer Advances | 60,000 |
-| Customer Receivable | 51,700 | Accrued Expenses | 3,500 |
-| Feed Stock | 30,000 | Owner's Capital | 200,000 |
-| | | Profit of the period | 247,200 |
-| **Total** | **530,700** | **Total** | **530,700** |
-
-**Reading it:** the **income and expense accounts** go to the **Profit Report**, and the **asset, liability, and equity accounts** (plus the profit) go to the **Balance Sheet**. Because the trial balance agrees, `Assets = Liabilities + Equity` also holds (**530,700 = 530,700**).
-
-> This example is **simplified**. A real farm balance sheet also lists the **animals**, **equipment**, and **land**, and a profit can include the **cost of the animals sold**.
-
----
-
-## 5. Verification Checklist
-
-| Check | Result |
-|-------|--------|
-| Every voucher has **total debit = total credit** | [ ] |
-| **Debit and credit** are applied correctly by account type | [ ] |
-| **Journal Voucher** accepts **more than two lines**, and rejects an **unbalanced** entry | [ ] |
-| **Journal Voucher** is used for **corrections** (the wrong entry is not deleted) | [ ] |
-| **Contra Voucher** accepts **only cash and bank accounts** | [ ] |
-| A **contra voucher** does not change the **total money**, and does not create income or expense | [ ] |
-| The **Trial Balance** lists **all accounts** with the correct balances | [ ] |
-| **Trial Balance:** total debit = total credit | [ ] |
-| The **Trial Balance** changes correctly after a **journal** and a **contra** voucher | [ ] |
-| **Date and period filters** work in the Trial Balance | [ ] |
-| The Trial Balance **agrees with the Ledger Summary** | [ ] |
-| The **Profit Report** and the **Balance Sheet** agree with the Trial Balance | [ ] |
 
 ---
 
@@ -311,8 +113,6 @@ The trial balance is the **starting point** of the final reports.
 | **Slow** responses and **heavy** data | **Fast** responses and **small** data |
 | The browser must **draw thousands of rows** | The browser draws **only the page** |
 | The database reads and sends everything | The database reads **only the needed rows** |
-
-**Where it applies:** the **Sales page** (a list that grows with every sale). It is **less needed** for short lists.
 
 ---
 
@@ -330,34 +130,6 @@ GET /api/Sales?pageNumber=1&pageSize=10
 | `pageSize` | The number of records per page | **1 to a maximum** (for example 100), default `10` |
 | `search` (optional) | Filter by invoice number or customer name | Optional |
 | Date range (optional) | Filter by sale date | Optional |
-
-### Response (Illustrative)
-
-```json
-{
-  "items": [
-    { "id": 57, "invoiceNumber": "INV-057", "customerName": "Rahim", "netAmount": 1200 },
-    { "id": 56, "invoiceNumber": "INV-056", "customerName": "Karim", "netAmount": 800 }
-  ],
-  "pageNumber": 1,
-  "pageSize": 10,
-  "totalCount": 57,
-  "totalPages": 6,
-  "hasPrevious": false,
-  "hasNext": true
-}
-```
-
-| Field | Meaning |
-|-------|---------|
-| `items` | The records of **this page** |
-| `pageNumber` | The **current page** |
-| `pageSize` | Records **per page** |
-| `totalCount` | The **total** number of records (all pages) |
-| `totalPages` | `ceil(totalCount / pageSize)` |
-| `hasPrevious` / `hasNext` | Whether a **previous** or **next** page exists |
-
-**Example:** 57 sales with a page size of 10 give `totalPages = ceil(57 / 10) = 6`. Pages 1 to 5 have 10 records, and **page 6 has 7**.
 
 ---
 
@@ -602,69 +374,6 @@ GET {{baseUrl}}/Sales?pageNumber=1&pageSize=10&search=Rahim
 | **Delete or cancel** a sale | The list refreshes correctly |
 | The **Dashboard** still shows the right totals | **Unchanged** |
 | The **Invoice** modal still opens from the paged list | Works |
-
----
-
-## 7. Verification Checklist
-
-| Check | Result |
-|-------|--------|
-| The API returns **`items`, `pageNumber`, `pageSize`, `totalCount`, `totalPages`** | [ ] |
-| `totalCount` and `totalPages` are **correct** | [ ] |
-| The query is **sorted** with a unique tie-breaker | [ ] |
-| **No record is repeated or missing** across pages | [ ] |
-| **Invalid parameters** are handled | [ ] |
-| The **maximum page size** is enforced | [ ] |
-| The **Sales page** shows the pager and the summary text | [ ] |
-| **Next / Previous** and the **page size** selector work | [ ] |
-| **Search** resets to page 1 | [ ] |
-| **Delete or cancel** refreshes the page correctly | [ ] |
-| The **Dashboard** still works (KPIs and the chart) | [ ] |
-| The **Liquid Glass** design is preserved | [ ] |
-
----
-
-## Observations, Issues, and Next Steps
-
-### Observations
-
-| Area | What I noticed |
-|------|----------------|
-| Debit and Credit, vouchers | [ ] |
-| Trial Balance | [ ] |
-| Sales pagination | [ ] |
-| Problems | [ ] |
-
-### Issues found
-
-| # | System / page | Issue | Severity | Status |
-|---|---------------|-------|----------|--------|
-| 1 | [ ] | [ ] | [ ] | [ ] |
-
-### Next steps
-
-- [ ] **Farm Management:** test a **journal voucher with more than two lines**, and the **trial balance** after many vouchers
-- [ ] **Farm Management:** check that the **Profit Report and Balance Sheet** agree with the trial balance
-- [ ] **Sales:** retest the **Dashboard** after the pagination change
-- [ ] **Sales:** consider the same **pagination** for **Products** and **Customers**
-- [ ] **Sales:** add **sorting options** and **date filters** to the paged list
-
----
-
-## Glossary
-
-| Term | Meaning |
-|------|---------|
-| **Debit / Credit** | The **left** / **right** side of an account |
-| **Double entry** | Every transaction has a **debit** and a **credit** of the same amount |
-| **Journal Voucher** | A voucher for **adjustments, corrections, and non-cash** entries |
-| **Contra Voucher** | A voucher for money moving **between cash and bank** |
-| **Accrual** | An expense (or income) **recorded when it happens**, before the cash moves |
-| **Trial Balance** | A list of all ledger balances, where **total debit = total credit** |
-| **Pagination** | Returning a long list in **pages** |
-| **Page size** | The number of records on **one page** |
-| **Offset (Skip)** | The number of records to **skip** to reach the page |
-| **Tie-breaker** | A unique field (like `Id`) added to the sort so that the order is **stable** |
 
 ---
 
