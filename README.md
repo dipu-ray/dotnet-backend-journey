@@ -215,6 +215,7 @@ dotnet-backend-journey/
 | 60  | Farm Management System: Work Report	         | [Day-60](week-09/day-60) |
 | 61  | Farm Management System: Work Report	         | [Day-61](week-09/day-61) |
 | 62  | Farm Management System: Work Report	         | [Day-62](week-09/day-62) |
+| 63  | Farm Management & Sales Management	         | [Day-63](week-09/day-63) |
 
 </details>
 
