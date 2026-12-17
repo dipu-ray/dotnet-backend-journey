@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Management — Sales</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-theme="aurora" class="antialiased selection:bg-sky-400/30 selection:text-white">
+
+    <!-- Ambient Liquid Mesh Background -->
+    <div class="ambient-canvas">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- App Shell -->
+    <div class="relative z-10 min-h-screen flex flex-col p-3 sm:p-4 lg:p-5 gap-4 max-w-[1440px] mx-auto">
+
+        <!-- Top Glass Navbar -->
+        <header class="liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+
+            <div class="flex items-center gap-3">
+
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+
+                <div class="w-9 h-9 rounded-xl liquid-pill-active flex items-center justify-center shrink-0">
+                    <i data-lucide="box" class="w-5 h-5 text-white"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-base sm:text-lg font-semibold tracking-tight text-white leading-tight">Sales Management</h1>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Inventory &amp; Commerce Suite</p>
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+
+                <!-- Theme Switcher -->
+                <div class="hidden md:flex items-center gap-1.5 px-2 py-1.5 rounded-xl bg-white/5 border border-white/10" title="Switch Liquid Glass Theme">
+                    <span class="text-[11px] font-medium text-slate-400 px-1.5">Theme</span>
+
+                    <button data-theme-btn="aurora" class="theme-dot w-5 h-5 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 ring-2 ring-white/80 transition transform hover:scale-110" aria-label="Aurora Midnight Theme"></button>
+
+                    <button data-theme-btn="emerald" class="theme-dot w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-600 opacity-65 hover:opacity-100 transition transform hover:scale-110" aria-label="Emerald Oasis Theme"></button>
+
+                    <button data-theme-btn="rose" class="theme-dot w-5 h-5 rounded-full bg-gradient-to-tr from-pink-400 to-purple-600 opacity-65 hover:opacity-100 transition transform hover:scale-110" aria-label="Rose Quartz Theme"></button>
+                </div>
+
+                <!-- Admin Status -->
+                <div class="flex items-center gap-3 pl-2 sm:pl-3 sm:border-l border-white/10">
+
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs sm:text-sm font-semibold text-white leading-tight">Admin Panel</div>
+
+                        <div class="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                            Online
+                        </div>
+                    </div>
+
+                    <div class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-slate-100 shadow-inner">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 flex gap-4 relative">
+
+            <!-- Mobile Sidebar Backdrop -->
+            <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+            <!-- Left Glass Sidebar -->
+            <aside id="sidebar" class="fixed lg:static inset-y-3 left-3 z-40 w-64 shrink-0 liquid-glass rounded-2xl p-4 flex flex-col justify-between transition-transform duration-300 -translate-x-[115%] lg:translate-x-0">
+
+                <div>
+
+                    <div class="flex items-center justify-between px-2 mb-3">
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Main Menu</span>
+
+                        <button id="closeSidebarBtn" class="lg:hidden p-1 rounded-lg hover:bg-white/10 text-slate-400" aria-label="Close Menu">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Navigation -->
+                    <nav class="space-y-1.5" id="navMenu">
+
+                        <a href="index.html" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a href="products.html" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                            <i data-lucide="package" class="w-4 h-4"></i>
+                            <span>Products</span>
+                        </a>
+
+                        <a href="customers.html" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                            <span>Customers</span>
+                        </a>
+
+                        <a href="sales.html" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium liquid-pill-active transition">
+                            <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
+                            <span>Sales</span>
+                        </a>
+
+                    </nav>
+
+                    <!-- Mobile Theme Switcher -->
+                    <div class="mt-6 pt-4 border-t border-white/10 md:hidden">
+
+                        <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 px-2 mb-2">Theme</p>
+
+                        <div class="flex items-center gap-2 px-2">
+                            <button data-theme-btn="aurora" class="theme-dot w-6 h-6 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 ring-2 ring-white/80" aria-label="Aurora Midnight"></button>
+
+                            <button data-theme-btn="emerald" class="theme-dot w-6 h-6 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-600 opacity-70" aria-label="Emerald Oasis"></button>
+
+                            <button data-theme-btn="rose" class="theme-dot w-6 h-6 rounded-full bg-gradient-to-tr from-pink-400 to-purple-600 opacity-70" aria-label="Rose Quartz"></button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Bottom Glass Quick Card -->
+                <div class="mt-6 p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
+
+                    <div class="flex items-center gap-2 text-xs font-semibold text-white mb-1">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
+                        <span>Sales Management</span>
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 leading-relaxed">Sales records, invoice tracking, and transaction management.</p>
+
+                </div>
+
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 min-w-0 flex flex-col gap-4">
+
+                <!-- SALES VIEW -->
+                <section id="view-sales" class="space-y-4">
+
+                    <!-- Page Heading -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-2xl font-bold tracking-tight text-white">Sales</h2>
+                            <p class="text-xs sm:text-sm text-slate-400">Track your sales transactions, invoices, and customer payments.</p>
+                        </div>
+
+                        <button id="addSaleBtn"
+                                type="button"
+                                class="liquid-pill-active inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition hover:scale-[1.02]">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Create Sale
+                        </button>
+                    </div>
+
+                    <!-- Sales List Glass Card -->
+                    <div class="liquid-glass rounded-2xl overflow-hidden">
+
+                        <!-- Card Header & Controls -->
+                        <div class="p-4 sm:p-5 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+
+                            <div class="flex items-center gap-2.5">
+
+                                <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sky-300">
+                                    <i data-lucide="receipt" class="w-4 h-4"></i>
+                                </div>
+
+                                <h3 class="text-base font-semibold text-white">Sales List</h3>
+
+                                <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/10 text-slate-300 border border-white/10 tabular-nums">Sales Records</span>
+
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5">
+
+                                <!-- Search -->
+                                <div class="relative flex-1 sm:flex-initial">
+                                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+
+                                    <input id="salesSearchInput" type="text" placeholder="Search invoice or customer..." class="liquid-input w-full sm:w-60 pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm" />
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Responsive Table -->
+                        <div class="overflow-x-auto">
+
+                            <table class="w-full text-left border-collapse">
+
+                                <thead>
+                                    <tr class="bg-white/[0.04] border-b border-white/10 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                                        <th class="py-3.5 px-4 sm:px-5">ID</th>
+                                        <th class="py-3.5 px-4">Invoice Number</th>
+                                        <th class="py-3.5 px-4">Customer</th>
+                                        <th class="py-3.5 px-4">Sale Date</th>
+                                        <th class="py-3.5 px-4">Total Amount</th>
+                                        <th class="py-3.5 px-4">Discount</th>
+                                        <th class="py-3.5 px-4">Net Amount</th>
+                                        <th class="py-3.5 px-4 sm:px-5 text-right">Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="salesTableBody" class="divide-y divide-white/[0.07] text-sm">
+                                    <!-- Sales data will be populated here -->
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="salesEmptyState" class="hidden py-12 px-4 text-center">
+
+                            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                                <i data-lucide="receipt" class="w-6 h-6"></i>
+                            </div>
+
+                            <p class="text-sm font-medium text-white">No sales found</p>
+                            <p class="text-xs text-slate-400 mt-1">Try searching with another invoice number or customer name.</p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- CREATE SALE MODAL -->
+    <div id="saleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-5">
+
+        <div class="liquid-glass-strong w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-white/10 sticky top-0 bg-slate-950/80 backdrop-blur-xl z-10">
+                <div>
+                    <h3 class="text-lg font-semibold text-white">Create New Sale</h3>
+                    <p class="text-xs text-slate-400 mt-1">Create an invoice with multiple products.</p>
+                </div>
+
+                <button id="closeSaleModalBtn" type="button" class="p-2 rounded-xl hover:bg-white/10 text-slate-300 transition" aria-label="Close Sale Modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <form id="saleForm" class="p-4 sm:p-5 space-y-5">
+
+                <!-- Customer & Sale Information -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <div>
+                        <label for="saleCustomer" class="block text-xs font-medium text-slate-300 mb-2">Customer *</label>
+                        <select id="saleCustomer" required class="liquid-input w-full px-3 py-2.5 rounded-xl text-sm">
+                            <option value="">Select Customer</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="saleDate" class="block text-xs font-medium text-slate-300 mb-2">Sale Date *</label>
+                        <input id="saleDate" type="date" required class="liquid-input w-full px-3 py-2.5 rounded-xl text-sm" />
+                    </div>
+
+                    <div>
+                        <label for="saleInvoiceNumber" class="block text-xs font-medium text-slate-300 mb-2">Invoice Number</label>
+                        <input id="saleInvoiceNumber" type="text" readonly class="liquid-input w-full px-3 py-2.5 rounded-xl text-sm opacity-70" placeholder="Auto generated" />
+                    </div>
+
+                    <div>
+                        <label for="saleDiscount" class="block text-xs font-medium text-slate-300 mb-2">Discount</label>
+                        <input id="saleDiscount" type="number" min="0" step="0.01" value="0" class="liquid-input w-full px-3 py-2.5 rounded-xl text-sm" />
+                    </div>
+
+                </div>
+
+                <!-- Products Header -->
+                <div class="flex items-center justify-between gap-3">
+                    <h4 class="text-sm font-semibold text-white">Sale Items</h4>
+
+                    <button id="addSaleItemBtn" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-medium text-white transition">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Add Product
+                    </button>
+                </div>
+
+                <!-- Product Items -->
+                <div id="saleItemsContainer" class="space-y-3">
+                    <!-- Product rows will be generated by JavaScript -->
+                </div>
+
+                <!-- Amount Summary -->
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Subtotal</span>
+                        <span id="saleSubtotal" class="text-white font-medium">0.00</span>
+                    </div>
+
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-400">Discount</span>
+                        <span id="saleDiscountDisplay" class="text-white font-medium">0.00</span>
+                    </div>
+
+                    <div class="border-t border-white/10 pt-3 flex justify-between">
+                        <span class="text-sm font-semibold text-white">Net Amount</span>
+                        <span id="saleNetAmount" class="text-lg font-bold text-sky-300">0.00</span>
+                    </div>
+
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label for="saleNotes" class="block text-xs font-medium text-slate-300 mb-2">Notes (Optional)</label>
+                    <textarea id="saleNotes" rows="3" class="liquid-input w-full px-3 py-2.5 rounded-xl text-sm resize-none" placeholder="Add sale notes..."></textarea>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-3 border-t border-white/10">
+
+                    <button id="cancelSaleBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-300 transition">
+                        Cancel
+                    </button>
+
+                    <button id="saveSaleBtn" type="submit" class="liquid-pill-active px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition">
+                        Save Sale
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- SALE DETAILS / INVOICE MODAL -->
+    <div id="saleDetailsModal"
+         class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-5">
+
+        <div class="liquid-glass-strong w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl">
+
+            <!-- Invoice Header -->
+            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-white/10 sticky top-0 bg-slate-950/90 backdrop-blur-xl z-10">
+
+                <div>
+                    <h3 class="text-lg font-semibold text-white">Sale Invoice</h3>
+                    <p class="text-xs text-slate-400 mt-1">Invoice details and summary.</p>
+                </div>
+
+                <button id="closeSaleDetailsBtn"
+                        type="button"
+                        class="p-2 rounded-xl hover:bg-white/10 text-slate-300 transition"
+                        aria-label="Close Invoice">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+            </div>
+
+            <!-- Invoice Content -->
+            <div id="saleInvoiceContent" class="p-4 sm:p-6 space-y-6">
+
+                <!-- Invoice Information -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                    <div>
+                        <p class="text-xs text-slate-400">Invoice Number</p>
+                        <p id="detailInvoiceNumber" class="mt-1 text-sm font-semibold text-white">—</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-slate-400">Sale Date</p>
+                        <p id="detailSaleDate" class="mt-1 text-sm font-semibold text-white">—</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-slate-400">Customer Name</p>
+                        <p id="detailCustomerName" class="mt-1 text-sm font-semibold text-white">—</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-slate-400">Notes</p>
+                        <p id="detailSaleNotes" class="mt-1 text-sm font-semibold text-white">—</p>
+                    </div>
+
+                </div>
+
+                <!-- Product Details -->
+                <div>
+
+                    <h4 class="text-sm font-semibold text-white mb-3">Products</h4>
+
+                    <div class="overflow-x-auto rounded-xl border border-white/10">
+
+                        <table class="w-full min-w-[550px] text-left border-collapse">
+
+                            <thead>
+                                <tr class="bg-white/[0.05] text-[11px] uppercase tracking-wider text-slate-300">
+                                    <th class="p-3">Product</th>
+                                    <th class="p-3">Code</th>
+                                    <th class="p-3 text-right">Qty</th>
+                                    <th class="p-3 text-right">Unit Price</th>
+                                    <th class="p-3 text-right">Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="saleDetailsItemsBody" class="divide-y divide-white/10 text-sm text-white">
+                                <!-- Invoice items will be populated by JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Invoice Summary -->
+                <div class="flex justify-end">
+
+                    <div class="w-full sm:w-80 rounded-xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Subtotal</span>
+                            <span id="detailSubtotal" class="text-white font-medium">৳0.00</span>
+                        </div>
+
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Discount</span>
+                            <span id="detailDiscount" class="text-white font-medium">৳0.00</span>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-3 flex justify-between">
+                            <span class="text-sm font-semibold text-white">Net Amount</span>
+                            <span id="detailNetAmount" class="text-lg font-bold text-sky-300">৳0.00</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Invoice Footer -->
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 p-4 sm:p-5 border-t border-white/10">
+
+                <button id="closeSaleDetailsFooterBtn"
+                        type="button"
+                        class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-300 transition">
+                    Close
+                </button>
+
+                <button id="printSaleInvoiceBtn"
+                        type="button"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl liquid-pill-active text-sm font-semibold text-white transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    Print Invoice
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 liquid-glass-strong px-4 py-3 rounded-xl text-sm text-white">
+
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMsg">Saved!</span>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/sales.js"></script>
+
+</body>
+</html>

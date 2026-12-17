@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        @media print {
+
+            body * {
+                visibility: hidden !important;
+            }
+
+            #saleDetailsModal,
+            #saleDetailsModal .modal-dialog,
+            #saleDetailsModal .modal-content,
+            #saleDetailsModal .modal-header,
+            #saleDetailsModal .modal-body,
+            #saleDetailsModal .modal-body * {
+                visibility: visible !important;
+            }
+
+            #saleDetailsModal {
+                position: absolute !important;
+                inset: 0 !important;
+                display: block !important;
+                overflow: visible !important;
+                background: white !important;
+            }
+
+                #saleDetailsModal .modal-dialog {
+                    max-width: 100% !important;
+                    margin: 0 !important;
+                }
+
+                #saleDetailsModal .modal-content {
+                    border: none !important;
+                }
+
+                #saleDetailsModal .modal-header .btn-close,
+                #saleDetailsModal .modal-footer,
+                .modal-backdrop {
+                    display: none !important;
+                }
+
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-dark bg-dark px-4">
+        <a class="navbar-brand fw-bold" href="#">
+            Sales Management
+        </a>
+
+        <span class="text-white">
+            Admin Panel
+        </span>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-2 bg-light min-vh-100 p-3">
+                <h6 class="text-muted mb-3">MAIN MENU</h6>
+
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#customers">Customers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sales">Sales</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+
+                <h3 class="mb-4">Dashboard</h3>
+
+                <!-- Summary Cards -->
+                <div class="row g-3">
+
+                    <!-- Total Products -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h6 class="text-muted">Total Products</h6>
+                                <h3 id="totalProductsCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Customers -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h6 class="text-muted">Total Customers</h6>
+                                <h3 id="totalCustomersCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Sales -->
+                    <div class="col-md-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h6 class="text-muted">Total Sales</h6>
+                                <h3 id="totalSalesCount">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Welcome Section -->
+                <div class="card shadow-sm mt-4">
+                    <div class="card-body">
+                        <h5>Welcome to Sales Management System</h5>
+                        <p class="text-muted mb-0">
+                            Manage your products, customers and sales from one place.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                <div id="products" class="card shadow-sm mt-4">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">Products</h5>
+
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal">
+                                + Add Product
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Product Name</th>
+                                        <th>Product Code</th>
+                                        <th>Purchase Price</th>
+                                        <th>Selling Price</th>
+                                        <th>Stock</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="productsTableBody">
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted">
+                                            Loading products...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Customers Section -->
+                <div id="customers" class="card shadow-sm mt-4">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">Customers</h5>
+
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#customerModal">
+                                + Add Customer
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Address</th>
+                                        <th>Opening Balance</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="customersTableBody">
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted">
+                                            Loading customers...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Sales Section -->
+                <div id="sales" class="card shadow-sm mt-4">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">Sales</h5>
+
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#saleModal">
+                                + Create Sale
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Invoice Number</th>
+                                        <th>Customer</th>
+                                        <th>Sale Date</th>
+                                        <th>Total Amount</th>
+                                        <th>Discount</th>
+                                        <th>Net Amount</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="salesTableBody">
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted">
+                                            Loading sales...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="productForm">
+
+                        <div class="mb-3">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Product Code</label>
+                            <input type="text" class="form-control" id="productCode" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Purchase Price</label>
+                            <input type="number" class="form-control" id="purchasePrice" step="0.01" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Selling Price</label>
+                            <input type="number" class="form-control" id="sellingPrice" step="0.01" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Stock Quantity</label>
+                            <input type="number" class="form-control" id="stockQuantity" step="0.01" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100" id="productSubmitButton">
+                            Save Product
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Add Customer Modal -->
+    <div class="modal fade" id="customerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="customerModalTitle">Add New Customer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="customerForm">
+
+                        <div class="mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" id="customerName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="customerPhone" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="customerEmail">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" id="customerAddress"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Opening Balance</label>
+                            <input type="number" class="form-control" id="openingBalance" value="0" step="0.01">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100" id="customerSubmitButton">
+                            Save Customer
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Create Sale Modal -->
+    <div class="modal fade" id="saleModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Sale</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="saleForm">
+
+                        <!-- Invoice Information -->
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Invoice Number</label>
+                                <input type="text" class="form-control"
+                                       id="invoiceNumber" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Customer</label>
+                                <select class="form-select"
+                                        id="saleCustomerId" required>
+                                    <option value="">Select Customer</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Sale Date</label>
+                                <input type="datetime-local" class="form-control"
+                                       id="saleDate" required>
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <!-- Product Details -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="mb-0">Product Details</h6>
+
+                            <button type="button" class="btn btn-sm btn-success"
+                                    id="addSaleProductButton">
+                                + Add Product
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Product</th>
+                                        <th width="15%">Quantity</th>
+                                        <th width="20%">Unit Price</th>
+                                        <th width="20%">Total</th>
+                                        <th width="10%">Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="saleProductsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr>
+
+                        <!-- Amount Information -->
+                        <div class="row justify-content-end">
+                            <div class="col-md-4">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Total Amount</label>
+                                    <input type="number" class="form-control"
+                                           id="totalAmount" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Discount</label>
+                                    <input type="number" class="form-control"
+                                           id="discount" value="0" min="0"
+                                           step="0.01">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Net Amount</label>
+                                    <input type="number" class="form-control"
+                                           id="netAmount" readonly>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" id="saleNotes"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Save Sale
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Sale Details Modal -->
+    <div class="modal fade" id="saleDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Invoice Details</h5>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- Invoice Information -->
+                    <div class="row mb-3">
+
+                        <div class="col-md-6">
+                            <strong>Invoice Number:</strong>
+                            <span id="detailsInvoiceNumber"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <strong>Customer:</strong>
+                            <span id="detailsCustomerName"></span>
+                        </div>
+
+                        <div class="col-md-6 mt-2">
+                            <strong>Sale Date:</strong>
+                            <span id="detailsSaleDate"></span>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Products Table -->
+                    <h6 class="mb-3">Product Details</h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Price</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="saleDetailsTableBody">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No details available.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <hr>
+
+                    <!-- Amount Summary -->
+                    <div class="row justify-content-end">
+                        <div class="col-md-5">
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>Total Amount:</strong>
+                                <span id="detailsTotalAmount">0.00</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>Discount:</strong>
+                                <span id="detailsDiscount">0.00</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <strong>Net Amount:</strong>
+                                <strong id="detailsNetAmount">0.00</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-primary"
+                            onclick="window.print()">
+                        <i class="bi bi-printer"></i> Print Invoice
+                    </button>
+
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
