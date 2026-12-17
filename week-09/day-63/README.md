@@ -5,9 +5,9 @@
 Today's work:
 
 1. **Farm Management System:** **Debit and Credit**, **Journal Voucher and Contra Voucher**, and the **Trial Balance**
-2. **Sales Management System:** adding **pagination** to the **Sales module**
+2. **Sales Management System:** Adding **pagination** to the **Sales module**
 
-> **Note:** I do not have the screens or the source code, so Part 1 explains the **accounting concepts and how they work in the system**, and Part 2 explains the **pagination design** with **illustrative code**. The sections have **fill-in spaces** (`[ ... ]`) for what was actually done and found. The numbers continue the example of the previous Farm Management reports (the closing position of 15 December) and are **illustrative**.
+> **Note:** I do not have the screens or the source code, so Part 1 explains the **accounting concepts and how they work in the system**, and Part 2 explains the **pagination design** with **illustrative code**.
 
 ## Table of Contents
 - [1. Work Done Today](#1-work-done-today)
@@ -33,13 +33,13 @@ Today's work:
 
 ## 1. Work Done Today
 
-| # | System | Topic | What was done | Status |
-|---|--------|-------|---------------|--------|
-| 1 | Farm Management | **Debit and Credit** | [ ] | [Done / Issue] |
-| 2 | Farm Management | **Journal Voucher** | [ ] | [ ] |
-| 3 | Farm Management | **Contra Voucher** | [ ] | [ ] |
-| 4 | Farm Management | **Trial Balance** | [ ] | [ ] |
-| 5 | Sales Management | **Pagination in the Sales module** | [ ] | [ ] |
+| # | System | Topic |
+|---|--------|-------|
+| 1 | Farm Management | **Debit and Credit** |
+| 2 | Farm Management | **Journal Voucher** |
+| 3 | Farm Management | **Contra Voucher** |
+| 4 | Farm Management | **Trial Balance** |
+| 5 | Sales Management | **Pagination in the Sales module** |
 
 ---
 
@@ -47,14 +47,10 @@ Today's work:
 
 ## 1. Debit and Credit
 
-Every money transaction is recorded **twice**, as a **debit** in one account and a **credit** in another, for the **same amount**. This is **double-entry bookkeeping**, and it keeps the books balanced.
-
 | Term | Meaning |
 |------|---------|
 | **Debit (Dr)** | The **left** side of an account |
 | **Credit (Cr)** | The **right** side of an account |
-
-> Debit and credit are **sides**. They do **not** mean "increase" or "decrease", and they are not "good" or "bad".
 
 ### The effect by account type
 
@@ -65,50 +61,6 @@ Every money transaction is recorded **twice**, as a **debit** in one account and
 | **Liability** | Supplier Payable, Customer Advances, Accrued Expenses | **Credit** | Debit |
 | **Equity** | Owner's Capital | **Credit** | Debit |
 | **Income** | Cow Sales, Milk Sales | **Credit** | Debit |
-
-**Memory aid:** **Assets and Expenses** increase with **Debit**. **Liabilities, Equity, and Income** increase with **Credit**.
-
-### The three traditional rules
-
-| Account class | Rule | Example |
-|---------------|------|---------|
-| **Real account** (things owned: cash, stock, equipment) | **Debit** what **comes in**, **Credit** what **goes out** | Feed enters the store: **Debit** Feed Stock |
-| **Personal account** (people: customers, suppliers) | **Debit** the **receiver**, **Credit** the **giver** | Supplier gives feed on credit: **Credit** Supplier Payable |
-| **Nominal account** (income and expense) | **Debit** **expenses and losses**, **Credit** **incomes and gains** | Wages paid: **Debit** Wages Expense |
-
-### How to record any transaction
-
-```
-1. Which two (or more) accounts are affected?
-2. What type is each account (asset, liability, equity, income, expense)?
-3. Does each account increase or decrease?
-4. Apply the rule: Debit or Credit?
-5. Check: total debit = total credit
-```
-
-### Farm examples
-
-| Transaction | Debit | Credit |
-|-------------|-------|--------|
-| Buy feed for **15,000**, pay 5,000 cash, **10,000 on credit** | Feed Stock 15,000 | Cash 5,000, Supplier Payable 10,000 |
-| Feed used by the cows, **6,000** | Feed Expense 6,000 | Feed Stock 6,000 |
-| Sell a cow for **120,000**, receive 70,000, **50,000 due** | Cash 70,000, Customer Receivable 50,000 | Cow Sales Income 120,000 |
-| Receive a **booking advance** of 60,000 | Cash 60,000 | Customer Advances 60,000 |
-| Pay **wages** of 8,000 | Wages Expense 8,000 | Cash 8,000 |
-
-### T-account of Cash (Illustrative)
-
-```
-                       Cash
-        Debit (money in)  |  Credit (money out)
-   Opening      331,000   |
-   Cow sale      70,000   |  5,000   Feed purchase
-   Advance       60,000   |  8,000   Wages
-   Due collected  1,000   |
-                 ───────  |  ───────
-   Total        462,000   |  13,000
-   Closing balance 449,000 Dr
-```
 
 ---
 
