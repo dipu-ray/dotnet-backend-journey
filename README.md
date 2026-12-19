@@ -203,7 +203,7 @@ dotnet-backend-journey/
 </details>
 
 <details>
-<summary><b>Week 09</b> — Developed Applications & SaaS</summary>
+<summary><b>Week 09</b> — Sales & Farm Management Systems</summary>
 
 <br>
 
@@ -216,6 +216,17 @@ dotnet-backend-journey/
 | 61  | Farm Management System: Work Report	         | [Day-61](week-09/day-61) |
 | 62  | Farm Management System: Work Report	         | [Day-62](week-09/day-62) |
 | 63  | Farm Management & Sales Management	         | [Day-63](week-09/day-63) |
+
+</details>
+
+<details>
+<summary><b>Week 10</b> — Sales, Farm and Others Working</summary>
+
+<br>
+
+| Day | Topic                                        | Notes                    |
+| :-- | :------------------------------------------- | :----------------------- |
+| 64  | Farm, Private Application and Sales 		 | [Day-64](week-10/day-64) |
 
 </details>
 
