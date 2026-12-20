@@ -227,6 +227,7 @@ dotnet-backend-journey/
 | Day | Topic                                        | Notes                    |
 | :-- | :------------------------------------------- | :----------------------- |
 | 64  | Farm, Private Application and Sales 		 | [Day-64](week-10/day-64) |
+| 65  | Sales Management Software - Backend 		 | [Day-65](week-10/day-65) |
 
 </details>
 
