@@ -1,4 +1,30 @@
-﻿/.git
-/.vs
+﻿## Heavy build and publish folders (C# / ASP.NET)
 bin/
 obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+wwwroot/lib/
+
+## Visual Studio cache and user settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## SQL Server local database and backup files
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+## Secrets and configuration (ASP.NET Security)
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+## Logs and test results
+TestResults/
+logs/
+*.log
