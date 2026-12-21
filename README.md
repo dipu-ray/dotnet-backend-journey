@@ -7,7 +7,6 @@
   <a href="https://learn.microsoft.com/dotnet/csharp"><img src="https://img.shields.io/badge/C%23-12-239120?style=flat-square&logo=csharp&logoColor=white" alt="C#"></a>
   <img src="https://img.shields.io/badge/Role-Software%20Engineer%20Intern-blue?style=flat-square" alt="Role">
   <img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" alt="Status">
-  <img src="https://img.shields.io/github/license/dipu-ray/dotnet-backend-journey?style=flat-square" alt="License">
 </p>
 
 > **"Striving for clean code, solid design principles, and scalable system architectures."**
@@ -238,6 +237,7 @@ dotnet-backend-journey/
 | Project                              | Description         | Stack |
 | :----------------------------------- | :------------------ | :---- |
 | [Calculator](week-01/day-07-project) | Console Application | C#    |
+| [Sales Management](week-10/day-65)   | Web Application	 | .NET  |
 
 ---
 
