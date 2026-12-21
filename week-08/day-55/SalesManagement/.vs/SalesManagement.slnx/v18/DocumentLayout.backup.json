@@ -1,0 +1,110 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.bll\\services\\saledetailsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|solutionrelative:salesmanagement.bll\\services\\saledetailsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.bll\\services\\saleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|solutionrelative:salesmanagement.bll\\services\\saleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.bll\\services\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|solutionrelative:salesmanagement.bll\\services\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.bll\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E3F8AA6-D5BF-4B5B-A4A8-F7D955845C47}|SalesManagement.BLL\\SalesManagement.BLL.csproj|solutionrelative:salesmanagement.bll\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ECC3FE97-3659-4B46-83C8-A10E41068F42}|SalesManagement.API\\SalesManagement.API.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ECC3FE97-3659-4B46-83C8-A10E41068F42}|SalesManagement.API\\SalesManagement.API.csproj|solutionrelative:salesmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SaleDetailsService.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\SaleDetailsService.cs",
+              "RelativeDocumentMoniker": "SalesManagement.BLL\\Services\\SaleDetailsService.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\SaleDetailsService.cs",
+              "RelativeToolTip": "SalesManagement.BLL\\Services\\SaleDetailsService.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAwCwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T12:50:49.602Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SaleService.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\SaleService.cs",
+              "RelativeDocumentMoniker": "SalesManagement.BLL\\Services\\SaleService.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\SaleService.cs",
+              "RelativeToolTip": "SalesManagement.BLL\\Services\\SaleService.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAQwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T12:46:54.904Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CustomerService.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\CustomerService.cs",
+              "RelativeDocumentMoniker": "SalesManagement.BLL\\Services\\CustomerService.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\CustomerService.cs",
+              "RelativeToolTip": "SalesManagement.BLL\\Services\\CustomerService.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAhwCcAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T12:43:45.943Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ProductService.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\ProductService.cs",
+              "RelativeDocumentMoniker": "SalesManagement.BLL\\Services\\ProductService.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\ProductService.cs",
+              "RelativeToolTip": "SalesManagement.BLL\\Services\\ProductService.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAwDAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T12:36:52.693Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Program.cs",
+              "RelativeDocumentMoniker": "SalesManagement.API\\Program.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Program.cs",
+              "RelativeToolTip": "SalesManagement.API\\Program.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwCoAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T12:16:39.748Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

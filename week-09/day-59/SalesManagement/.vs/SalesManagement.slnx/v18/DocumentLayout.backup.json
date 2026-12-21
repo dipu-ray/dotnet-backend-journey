@@ -1,0 +1,290 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.api\\controllers\\purchasescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|solutionrelative:salesmanagement.api\\controllers\\purchasescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|solutionrelative:salesmanagement.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.api\\controllers\\salescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|solutionrelative:salesmanagement.api\\controllers\\salescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8B82D2B-FB37-604D-0564-8DCFD6BAFC35}|SalesManagement.API\\SalesManagement.API.csproj|solutionrelative:salesmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30E5D007-A3E7-38C5-27D1-F8D656336F06}|SalesManagement.BLL\\SalesManagement.BLL.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.bll\\services\\purchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30E5D007-A3E7-38C5-27D1-F8D656336F06}|SalesManagement.BLL\\SalesManagement.BLL.csproj|solutionrelative:salesmanagement.bll\\services\\purchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30E5D007-A3E7-38C5-27D1-F8D656336F06}|SalesManagement.BLL\\SalesManagement.BLL.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.bll\\services\\ipurchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30E5D007-A3E7-38C5-27D1-F8D656336F06}|SalesManagement.BLL\\SalesManagement.BLL.csproj|solutionrelative:salesmanagement.bll\\services\\ipurchaseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\updatepurchaserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\updatepurchaserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\createpurchaserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\createpurchaserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\purchaseinvoiceresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\purchaseinvoiceresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\purchaseresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\purchaseresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\updatesalerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\updatesalerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30E5D007-A3E7-38C5-27D1-F8D656336F06}|SalesManagement.BLL\\SalesManagement.BLL.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.bll\\services\\isaleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30E5D007-A3E7-38C5-27D1-F8D656336F06}|SalesManagement.BLL\\SalesManagement.BLL.csproj|solutionrelative:salesmanagement.bll\\services\\isaleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\createsalerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\createsalerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\invoiceresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\invoiceresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|d:\\program files\\microsoft visual studio\\source\\repos\\salesmanagement\\salesmanagement.model\\dtos\\saleresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A006DB0C-6DC4-0C52-05E7-FBF0CBD99D22}|SalesManagement.Model\\SalesManagement.Model.csproj|solutionrelative:salesmanagement.model\\dtos\\saleresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PurchasesController.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Controllers\\PurchasesController.cs",
+              "RelativeDocumentMoniker": "SalesManagement.API\\Controllers\\PurchasesController.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Controllers\\PurchasesController.cs*",
+              "RelativeToolTip": "SalesManagement.API\\Controllers\\PurchasesController.cs*",
+              "ViewState": "AgIAABsBAAAAAAAAAAAiwDkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:31:10.687Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "SalesManagement.API\\Controllers\\ProductsController.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "SalesManagement.API\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:30:08.66Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Program.cs",
+              "RelativeDocumentMoniker": "SalesManagement.API\\Program.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Program.cs",
+              "RelativeToolTip": "SalesManagement.API\\Program.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAiwFAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:27:39.123Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PurchaseService.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\PurchaseService.cs",
+              "RelativeDocumentMoniker": "SalesManagement.BLL\\Services\\PurchaseService.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\PurchaseService.cs",
+              "RelativeToolTip": "SalesManagement.BLL\\Services\\PurchaseService.cs",
+              "ViewState": "AgIAALECAAAAAAAAAAAiwM8CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:25:53.598Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IPurchaseService.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\IPurchaseService.cs",
+              "RelativeDocumentMoniker": "SalesManagement.BLL\\Services\\IPurchaseService.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\IPurchaseService.cs",
+              "RelativeToolTip": "SalesManagement.BLL\\Services\\IPurchaseService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAxwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:18:26.368Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UpdatePurchaseRequest.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\UpdatePurchaseRequest.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\UpdatePurchaseRequest.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\UpdatePurchaseRequest.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\UpdatePurchaseRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:08:10.112Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CreatePurchaseRequest.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\CreatePurchaseRequest.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\CreatePurchaseRequest.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\CreatePurchaseRequest.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\CreatePurchaseRequest.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA4wCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:07:51.271Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PurchaseInvoiceResponseDto.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\PurchaseInvoiceResponseDto.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\PurchaseInvoiceResponseDto.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\PurchaseInvoiceResponseDto.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\PurchaseInvoiceResponseDto.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAiwEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:07:28.043Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SalesController.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Controllers\\SalesController.cs",
+              "RelativeDocumentMoniker": "SalesManagement.API\\Controllers\\SalesController.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.API\\Controllers\\SalesController.cs",
+              "RelativeToolTip": "SalesManagement.API\\Controllers\\SalesController.cs",
+              "ViewState": "AgIAABoBAAAAAAAAAAAUwCwBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:01:28.246Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "PurchaseResponseDto.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\PurchaseResponseDto.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\PurchaseResponseDto.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\PurchaseResponseDto.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\PurchaseResponseDto.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAYwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:06:36.489Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "UpdateSaleRequest.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\UpdateSaleRequest.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\UpdateSaleRequest.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\UpdateSaleRequest.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\UpdateSaleRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:02:21.754Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ISaleService.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\ISaleService.cs",
+              "RelativeDocumentMoniker": "SalesManagement.BLL\\Services\\ISaleService.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.BLL\\Services\\ISaleService.cs",
+              "RelativeToolTip": "SalesManagement.BLL\\Services\\ISaleService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAA7wCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:01:17.54Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CreateSaleRequest.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\CreateSaleRequest.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\CreateSaleRequest.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\CreateSaleRequest.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\CreateSaleRequest.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAgwCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T11:59:53.465Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "InvoiceResponseDto.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\InvoiceResponseDto.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\InvoiceResponseDto.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\InvoiceResponseDto.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\InvoiceResponseDto.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAQwDAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T11:58:30.273Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SaleResponseDto.cs",
+              "DocumentMoniker": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\SaleResponseDto.cs",
+              "RelativeDocumentMoniker": "SalesManagement.Model\\DTOs\\SaleResponseDto.cs",
+              "ToolTip": "D:\\Program Files\\Microsoft Visual Studio\\source\\repos\\SalesManagement\\SalesManagement.Model\\DTOs\\SaleResponseDto.cs",
+              "RelativeToolTip": "SalesManagement.Model\\DTOs\\SaleResponseDto.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAgwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T11:58:11.409Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
