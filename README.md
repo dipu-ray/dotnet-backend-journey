@@ -230,6 +230,7 @@ dotnet-backend-journey/
 | 66  | Sales Management Software - Backend 		 | [Day-66](week-10/day-66) |
 | 67  | Data Entry and Project Meeting				 | [Day-67](week-10/day-67) |
 | 68  | Sales Management Software - Backend			 | [Day-68](week-10/day-68) |
+| 69  | Sales Management Software - Backend			 | [Day-69](week-10/day-69) |
 
 </details>
 
