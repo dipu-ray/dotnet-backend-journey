@@ -1,13 +1,11 @@
 # Sales Management System: Daily Development Log
 
-**Date:** 26 December 2026
-**Current phase:** Phase 01, Backend Foundation
-**Activity:** Final Audit and API Testing
-**Technology:** .NET 10, ASP.NET Core, EF Core 10, SQL Server
-**Architecture:** Layered Architecture
+**Date:** 26 December 2026  
+**Current phase:** Phase 01, Backend Foundation  
+**Activity:** Final Audit and API Testing  
+**Technology:** .NET 10, ASP.NET Core, EF Core 10, SQL Server  
+**Architecture:** Layered Architecture  
 **Status:** Final Audit in progress, about 90% (a rough estimate)
-
-> **About this document:** the work, the test data, the results, the rules, and the remaining tasks come from today's development log. Sections marked **Illustrative** or **Proposed** add explanations, example queries, and suggestions. The real code and column names in the project may differ, so confirm them against the source.
 
 ## Table of Contents
 - [1. Today's Work](#1-todays-work)
@@ -16,8 +14,6 @@
 - [4. Purchase Return Testing](#4-purchase-return-testing)
 - [5. Build Verification](#5-build-verification)
 - [6. Important Business Rules Verified](#6-important-business-rules-verified)
-- [7. Remaining Phase 01 Tasks](#7-remaining-phase-01-tasks)
-- [8. Current Project Status](#8-current-project-status)
 - [Summary](#summary)
 
 ---
@@ -334,100 +330,6 @@ GET /api/Purchase/{purchaseId}/returns
 | 8 | **Sale Return restores stock only for Normal condition** |
 | 9 | **Return Due Adjustment is reflected in the responses** |
 | 10 | **`ReturnReason` validation enforces 3 to 500 characters** |
-
----
-
-## 7. Remaining Phase 01 Tasks
-
-| # | Task |
-|---|------|
-| 1 | Complete the **Purchase Controller and Service audit** |
-| 2 | Test the **Purchase Return Notes maximum length** |
-| 3 | Complete **Purchase regression testing** |
-| 4 | **Investigate two Inventory Ledger discrepancies** |
-| 5 | Complete the **stock consistency checks** |
-| 6 | Verify **Customer Due and Payment calculations** |
-| 7 | Complete the **concurrency regression tests** |
-| 8 | Perform the **final Solution Build** |
-| 9 | Verify the **EF Core pending model changes** |
-| 10 | Complete the **final documentation** and **formally close Phase 01** |
-
-### Notes for the open items (Proposed)
-
-**Test for the Notes maximum length (item 2)**
-```powershell
-$notes = "n" * 501                       # a string longer than the maximum
-$body = @{
-    purchaseId     = 9
-    settlementType = 1
-    returnReason   = "Damaged goods"
-    notes          = $notes
-    items          = @( @{ productId = 3; quantity = 1; condition = 2 } )
-} | ConvertTo-Json -Depth 5
-# send the request with the body, and expect HTTP 400 with the maximum-length message
-```
-(The field names and values are **examples**: use the real DTO.)
-
-**Investigating the two Inventory Ledger discrepancies (item 4)**
-
-| Step | What to do |
-|------|------------|
-| 1 | **Find the two products**: compare each product's **current stock** with the **balance calculated from the inventory transactions** |
-| 2 | For each one, **list the transactions** and the **related sales, purchases, and returns** in date order |
-| 3 | Find **the stock change that has no inventory transaction** (or the other way round) |
-| 4 | Fix the **cause** (for example a flow that changes the stock without recording a transaction), then correct the data in a controlled way |
-
-**Comparison query (Illustrative, adjust the names and the sign rules)**
-```sql
-SELECT
-    p.Id,
-    p.Name,
-    p.CurrentStock,
-    ISNULL(SUM(CASE t.TransactionType
-                   WHEN 1 THEN  t.Quantity       -- Stock In
-                   WHEN 2 THEN -t.Quantity       -- Stock Out
-                   WHEN 3 THEN  t.Quantity       -- Adjustment (signed)
-               END), 0) AS LedgerBalance
-FROM Products p
-LEFT JOIN InventoryTransactions t ON t.ProductId = p.Id
-GROUP BY p.Id, p.Name, p.CurrentStock
-HAVING p.CurrentStock <> ISNULL(SUM(CASE t.TransactionType
-                                        WHEN 1 THEN  t.Quantity
-                                        WHEN 2 THEN -t.Quantity
-                                        WHEN 3 THEN  t.Quantity
-                                    END), 0);
-```
-
-**Possible causes of a discrepancy**
-
-| Possible cause | Check |
-|----------------|-------|
-| A **sale, purchase, or return** changed the stock **without** an inventory transaction | Compare the sales, purchases, and returns of the product with its transactions |
-| **Test data was edited directly** in SQL Server (for example a restored test record) | Look for stock values that do not match any transaction |
-| **Decimal quantities** (for example `0.50`) and rounding | Check the data type and precision of the quantity columns |
-| **Opening stock** was entered before the inventory module existed | Check whether an opening transaction exists |
-
----
-
-## 8. Current Project Status
-
-| Item | Details |
-|------|---------|
-| **Phase** | **Phase 01, Backend Foundation** |
-| **Status** | **Final Audit in progress** |
-| **Estimated progress** | **About 90%** (a rough estimate) |
-| **Next task** | **Continue the Purchase Return Validation Audit** |
-
-> **Note:** Phase 01 must be **formally completed before starting Phase 02, Product Management.**
-
-### Today's coverage
-
-```
-Sales:      Return ✔  Payment ✔  Delete ✔
-Purchases:  Create ✔  Payment ✔  Cancel (Refund, Advance) ✔  Return ✔  DTO validation ✔
-Ledgers:    Supplier Ledger ✔   Inventory Ledger (2 discrepancies to investigate)
-Build:      partial builds ✔    final full build (pending)
-```
 
 ---
 
