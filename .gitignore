@@ -1,30 +1,68 @@
-﻿## Heavy build and publish folders (C# / ASP.NET)
-bin/
-obj/
-[Dd]ebug/
-[Rr]elease/
-publish/
-wwwroot/lib/
-
-## Visual Studio cache and user settings
+﻿# Visual Studio
 .vs/
-*.user
 *.suo
+*.user
 *.userosscache
 *.sln.docstates
 
-## SQL Server local database and backup files
+# Build Output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+
+# Test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Keep packages.lock.json if used.
+# Do not ignore packages.config.
+
+# Logs and Temporary Files
+*.log
+*.tmp
+*.temp
+*.cache
+
+# Microsoft SQL Server (MSSQL) Database Files
 *.mdf
 *.ldf
 *.ndf
-*.bak
 
-## Secrets and configuration (ASP.NET Security)
+# SQL Server Backup & Export Files
+*.bak
+*.trn
+*.bacpac
+*.dacpac
+
+# Local Configuration and Secrets
 appsettings.Development.json
 appsettings.Local.json
 secrets.json
+.env
+.env.*
 
-## Logs and test results
-TestResults/
-logs/
-*.log
+# Node / Frontend Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Publish Output
+publish/
+Publish/
