@@ -1,0 +1,41 @@
+﻿
+using System.ComponentModel.DataAnnotations;
+
+namespace SalesManagement.Model.DTOs
+{
+    public class CreateSaleReturnRequestDto
+    {
+        [Range(1, int.MaxValue)]
+        public int SaleId { get; set; }
+
+        public DateTime ReturnDate { get; set; } = DateTime.UtcNow;
+
+        // 1 = Cash, 2 = Bank, 3 = bKash, 4 = Nagad
+        [Range(1, 4)]
+        public int PaymentMethod { get; set; } = 1;
+
+        [Required]
+        [StringLength(500, MinimumLength = 3)]
+        public string ReturnReason { get; set; } = string.Empty;
+
+        [StringLength(500)]
+        public string? Notes { get; set; }
+
+        [Required]
+        [MinLength(1, ErrorMessage = "At least one return item is required.")]
+        public List<CreateSaleReturnItemDto> Items { get; set; } = new();
+    }
+
+    public class CreateSaleReturnItemDto
+    {
+        [Range(1, int.MaxValue)]
+        public int SaleDetailId { get; set; }
+
+        [Range(typeof(decimal), "0.01", "9999999999999999")]
+        public decimal Quantity { get; set; }
+
+        // 1 = Normal, 2 = Damaged
+        [Range(1, 2)]
+        public int Condition { get; set; }
+    }
+}
