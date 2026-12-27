@@ -235,6 +235,17 @@ dotnet-backend-journey/
 
 </details>
 
+<details>
+<summary><b>Week 11</b> — Sales Management Applications</summary>
+
+<br>
+
+| Day | Topic                                        | Notes                    |
+| :-- | :------------------------------------------- | :----------------------- |
+| 71  | Sales Management Software - Development 	 | [Day-71](week-11/day-71) |
+
+</details>
+
 ---
 
 ## 🧪 Projects
