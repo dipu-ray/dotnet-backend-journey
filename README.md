@@ -243,6 +243,7 @@ dotnet-backend-journey/
 | Day | Topic                                        | Notes                    |
 | :-- | :------------------------------------------- | :----------------------- |
 | 71  | Sales Management Software - Development 	 | [Day-71](week-11/day-71) |
+| 72  | Sales Management Software - Purchase Module  | [Day-72](week-11/day-72) |
 
 </details>
 
