@@ -1,10 +1,10 @@
 # Sales Management Software
 ## Development Documentation: 29 December 2026
 
-**Current phase:** Phase 05, Purchase Management
-**Status:** Final Validation, In Progress
-**Database:** `SalesManagementDB_Test`
-**Backend:** .NET 10 / EF Core 10
+**Current phase:** Phase 05, Purchase Management  
+**Status:** Final Validation, In Progress  
+**Database:** `SalesManagementDB_Test`  
+**Backend:** .NET 10 / EF Core 10  
 **API base URL:** `https://localhost:7212/api`
 
 ---
@@ -232,7 +232,3 @@ After that, **Phase 06, Sales Management**, can start according to the roadmap.
 | 07 | Accounts & Expenses | Pending |
 | 08 | Reports & Dashboard | Pending |
 | 09 | Frontend Integration & Settings | Pending |
-
-**Development principle:** every phase is **fully developed, tested, and validated** before the next phase starts.
-
-**End of documentation: 29 December 2026**
