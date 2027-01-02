@@ -247,6 +247,7 @@ dotnet-backend-journey/
 | 73  | Sales Management Software - Purchase Module  | [Day-73](week-11/day-73) |
 | 74  | Sales Management Software - Purchase Module  | [Day-74](week-11/day-74) |
 | 75  | Sales Management Software - Sales Module	 | [Day-75](week-11/day-75) |
+| 76  | Sales Management Software - Sales Module	 | [Day-76](week-11/day-76) |
 
 </details>
 
