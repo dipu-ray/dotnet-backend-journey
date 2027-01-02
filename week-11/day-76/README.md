@@ -26,8 +26,6 @@ Today, three important files of the Sales Management module were reviewed:
 
 The work was to verify the **business logic, validation, database relationships, financial calculation, and transaction handling** of the existing implementation.
 
-> **Note:** **no code was modified today.** The work was **review and issue identification**.
-
 ---
 
 ## 2. Sale Entity Review
