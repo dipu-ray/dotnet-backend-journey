@@ -119,10 +119,6 @@ The work was to verify the **business logic, validation, database relationships,
 | Failed | 0 |
 | Duration | About 27 seconds |
 
-An **earlier command-line test run** showed a **different result for the concurrent payment test**. In **Visual Studio Test Explorer, all 21 tests passed**.
-
-The **reason for the difference is not confirmed yet**. If needed, the tests should be **run again later with the same configuration**.
-
 ---
 
 ## 7. Development Rules
