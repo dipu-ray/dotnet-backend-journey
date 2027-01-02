@@ -11,8 +11,7 @@
 - [4. SaleService.cs Review](#4-saleservicecs-review)
 - [5. Identified Items for Further Verification](#5-identified-items-for-further-verification)
 - [6. Test Status](#6-test-status)
-- [7. Tomorrow's Starting Point](#7-tomorrows-starting-point)
-- [8. Development Rules](#8-development-rules)
+- [7. Development Rules](#7-development-rules)
 
 ---
 
@@ -126,22 +125,7 @@ The **reason for the difference is not confirmed yet**. If needed, the tests sho
 
 ---
 
-## 7. Tomorrow's Starting Point
-
-**First file to review:** `SalesManagement.Model/DTOs/CreateSaleReturnRequestDto.cs`
-
-**Review checklist**
-1. The **type and timezone handling** of `ReturnDate`.
-2. The **purpose** of `PaymentMethod` and `RefundPaymentMethod`.
-3. **`RefundPaidAmount` validation**.
-4. **Return item validation**.
-5. **Consistency** between the **DataAnnotations** and the **service-level validation**.
-
-After that, the **`SaleReturn.cs` entity** and the related **transaction type definitions** will be reviewed as needed.
-
----
-
-## 8. Development Rules
+## 7. Development Rules
 
 - **One file** is reviewed at a time.
 - **First understand the existing code**, then review it.
@@ -149,5 +133,3 @@ After that, the **`SaleReturn.cs` entity** and the related **transaction type de
 - **No code is modified without the user's approval.**
 - **No unnecessary refactoring.**
 - **Financial and inventory consistency has the highest priority.**
-
-**Next session:** continue **Phase 06, Sales Management**, from the review of `CreateSaleReturnRequestDto.cs`.
