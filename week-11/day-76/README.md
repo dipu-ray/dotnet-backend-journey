@@ -124,11 +124,6 @@ An **earlier command-line test run** showed a **different result for the concurr
 
 The **reason for the difference is not confirmed yet**. If needed, the tests should be **run again later with the same configuration**.
 
-**Things worth checking (Proposed)**
-- Whether the concurrency test is **timing-dependent**, so the result can change from run to run.
-- Whether the tests **share one database** and **run in parallel**, or **leave data behind** from an earlier run.
-- Whether the **command line and Visual Studio use the same configuration** (connection string, environment).
-
 ---
 
 ## 7. Tomorrow's Starting Point
